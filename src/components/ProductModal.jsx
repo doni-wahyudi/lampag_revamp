@@ -7,10 +7,19 @@ const ProductModal = ({ product, onClose }) => {
   const isGerman = langCode === 'DE';
   const [activeImageIndex, setActiveImageIndex] = useState(0);
 
-  // Reset active image when product changes
+  // Reset active image when product changes and support Escape to close
   useEffect(() => {
     setActiveImageIndex(0);
   }, [product]);
+
+  useEffect(() => {
+    if (!product) return undefined;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [product, onClose]);
 
   if (!product) return null;
 

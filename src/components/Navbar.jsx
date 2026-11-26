@@ -70,14 +70,6 @@ const Navbar = ({ activePage, setActivePage }) => {
             alt="LAMPAG - Precision Aluminium Systems" 
             style={{ height: '34px', width: 'auto', display: 'block' }}
           />
-          <div style={{ borderLeft: '1px solid #23422d', paddingLeft: '12px', display: 'flex', flexDirection: 'column' }} className="brand-subtext">
-            <span style={{ fontSize: '0.62rem', color: '#94a3b8', fontFamily: 'var(--font-mono)', letterSpacing: '0.12em', lineHeight: 1.2 }}>
-              PRECISION SYSTEMS
-            </span>
-            <span style={{ fontSize: '0.58rem', color: 'var(--lampag-green)', fontWeight: 700, letterSpacing: '0.08em', marginTop: '2px' }}>
-              SCHÜCO PARTNER
-            </span>
-          </div>
         </a>
 
         {/* Desktop Navigation Links */}

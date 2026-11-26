@@ -1,11 +1,12 @@
 import React from 'react';
-import { Mail, Phone, Printer, MapPin, Globe } from 'lucide-react';
+import { Mail, MapPin, Globe } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 import lampagLogoWhite from '../assets/brand/lampag_logo_white.webp';
 import schuecoPartnerWhite from '../assets/brand/schueco_partner_white.webp';
 
 const Footer = ({ setActivePage }) => {
-  const { t } = useLanguage();
+  const { langCode, t } = useLanguage();
+  const isGerman = langCode === 'DE';
 
   const handleNav = (pageId) => {
     if (setActivePage) {
@@ -47,6 +48,7 @@ const Footer = ({ setActivePage }) => {
             <p style={{ color: '#a0aec0', fontSize: '0.9rem', lineHeight: 1.6, marginBottom: '20px', maxWidth: '340px' }}>
               {t.footer.aboutDesc}
             </p>
+            {/* TODO: Add Green Certificate badge + hyperlink here once received from client (Slide 5) */}
 
             {/* Social Media Links */}
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '24px' }}>
@@ -174,31 +176,38 @@ const Footer = ({ setActivePage }) => {
                 }}>
                   {t.footer.partOf || 'PART OF'}
                 </div>
-                {/* Official ALU Group Badge */}
-                <div style={{
-                  backgroundColor: '#0a140e',
-                  border: '1.5px solid #2d4a34',
-                  padding: '8px 14px',
-                  borderRadius: 'var(--radius-sm)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  boxShadow: '0 4px 12px rgba(0,0,0,0.25)',
-                  minHeight: '44px'
-                }}>
-                  <div style={{
+                {/* Official Member of Alu Group Link Badge */}
+                <a
+                  href="https://alugp.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Member of Alu Group - Visit alugp.com"
+                  style={{
+                    backgroundColor: '#0a140e',
+                    border: '1.5px solid #2d4a34',
+                    padding: '8px 14px',
+                    borderRadius: 'var(--radius-sm)',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '6px',
+                    boxShadow: '0 4px 12px rgba(0,0,0,0.25)',
+                    minHeight: '44px',
+                    textDecoration: 'none',
+                    transition: 'border-color 0.2s ease'
+                  }}
+                  onMouseEnter={e => { e.currentTarget.style.borderColor = 'var(--lampag-green)'; }}
+                  onMouseLeave={e => { e.currentTarget.style.borderColor = '#2d4a34'; }}
+                >
+                  <span style={{
                     fontFamily: 'var(--font-heading)',
-                    fontWeight: 800,
-                    fontSize: '0.92rem',
-                    color: '#e2e8f0',
-                    letterSpacing: '0.04em'
+                    fontWeight: 600,
+                    fontSize: '0.88rem',
+                    color: '#cbd5e1',
+                    letterSpacing: '0.02em'
                   }}>
-                    ALU GROUP
-                  </div>
-                  <span style={{ fontSize: '0.65rem', color: 'var(--lampag-green)', fontWeight: 700, textTransform: 'uppercase' }}>
-                    MEMBER
+                    Member of <strong style={{ color: '#ffffff', fontWeight: 800 }}>Alu Group</strong>
                   </span>
-                </div>
+                </a>
               </div>
             </div>
           </div>
@@ -280,21 +289,11 @@ const Footer = ({ setActivePage }) => {
               <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', color: '#e2e8f0', fontSize: '0.88rem' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                   <div style={{ width: '28px', height: '28px', backgroundColor: 'var(--lampag-green)', borderRadius: 'var(--radius-sm)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                    <Phone size={14} color="#ffffff" />
-                  </div>
-                  <span style={{ whiteSpace: 'nowrap' }}>+49 040 571 996 390</span>
-                </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                  <div style={{ width: '28px', height: '28px', backgroundColor: 'var(--lampag-green)', borderRadius: 'var(--radius-sm)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                    <Printer size={14} color="#ffffff" />
-                  </div>
-                  <span style={{ whiteSpace: 'nowrap' }}>+49 040 571 996 381</span>
-                </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                  <div style={{ width: '28px', height: '28px', backgroundColor: 'var(--lampag-green)', borderRadius: 'var(--radius-sm)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                     <Mail size={14} color="#ffffff" />
                   </div>
-                  <span style={{ whiteSpace: 'nowrap' }}>info@lampag.com</span>
+                  <a href="mailto:info@lampag.com" style={{ color: '#e2e8f0', textDecoration: 'none', whiteSpace: 'nowrap' }}>
+                    info@lampag.com
+                  </a>
                 </div>
               </div>
             </div>
@@ -310,7 +309,7 @@ const Footer = ({ setActivePage }) => {
                 marginBottom: '18px',
                 letterSpacing: '0.06em'
               }}>
-                LOCATIONS
+                {isGerman ? 'STANDORTE' : 'LOCATIONS'}
               </h4>
               <div style={{ color: '#e2e8f0', fontSize: '0.88rem', lineHeight: 1.6 }}>
                 <div style={{ display: 'flex', gap: '10px', alignItems: 'flex-start', marginBottom: '12px' }}>
@@ -318,9 +317,9 @@ const Footer = ({ setActivePage }) => {
                     <MapPin size={14} color="#ffffff" />
                   </div>
                   <div>
-                    <strong style={{ color: '#ffffff' }}>Hamburg Office:</strong><br />
-                    Neuer Wall 2-6<br />
-                    20354 Hamburg
+                    <strong style={{ color: '#ffffff' }}>{isGerman ? 'Hauptsitz & Werk Dortmund:' : 'Dortmund HQ & Factory:'}</strong><br />
+                    Strümpenbusch 3<br />
+                    44357 Dortmund
                   </div>
                 </div>
 
@@ -329,9 +328,9 @@ const Footer = ({ setActivePage }) => {
                     <MapPin size={14} color="#ffffff" />
                   </div>
                   <div>
-                    <strong style={{ color: '#ffffff' }}>Dortmund Facility:</strong><br />
-                    Strümpenbusch 3<br />
-                    44357 Dortmund
+                    <strong style={{ color: '#ffffff' }}>{isGerman ? 'Büro Hamburg:' : 'Hamburg Office:'}</strong><br />
+                    Neuer Wall 2-6<br />
+                    20354 Hamburg
                   </div>
                 </div>
               </div>

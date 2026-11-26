@@ -18,7 +18,7 @@ export const translations = {
       btnExplore: 'Explore Our Solutions',
       btnPortfolio: 'View Portfolio',
       btnContact: 'Get in Touch',
-      badge: 'Certified Schüco Partner & Over 700+ Completed Projects'
+      badge: 'Certified Schüco Partner & Member of Alu Group'
     },
     home: {
       aboutTag: 'ABOUT LAMPAG',
@@ -60,7 +60,7 @@ export const translations = {
 
       whyTag: 'WHY LAMPAG',
       whyTitle: 'Why Leading Partners Choose Lampag',
-      whyDesc: 'At Lampag, we are committed to delivering more than aluminium systems—we provide reliable project solutions built on quality, expertise, and partnership.',
+      whyDesc: 'At Lampag, we are committed to delivering more than aluminium systems: we provide reliable project solutions built on quality, expertise, and partnership.',
       whyPillar1Title: 'Engineering-Driven',
       whyPillar1Desc: 'Tailored technical support from concept to execution.',
       whyPillar2Title: 'High Quality Standards',
@@ -78,9 +78,9 @@ export const translations = {
       heroDesc: 'Dedicated to supporting modern architectural projects with end-to-end aluminium engineering solutions.',
       
       whoTitle: 'Who We Are',
-      whoP1: 'Lampag is a German manufacturer of precision-engineered aluminium window, door, and façade systems. As a member of Alu Group, Lampag combines German manufacturing excellence with decades of industry expertise, strengthened by the integration of a regional team with over 50 years of experience in aluminium construction.',
+      whoP1: 'Lampag is a German manufacturer of precision-engineered aluminium window, door, and façade systems. As a Member of Alu Group, Lampag combines German manufacturing excellence with decades of industry expertise, strengthened by the integration of a regional team with over 50 years of experience in aluminium construction.',
       whoP2: 'Backed by advanced production technologies and proven engineering capabilities, we deliver energy-efficient, high-performance solutions for residential, commercial, and large-scale architectural projects. From concept and engineering to production and project delivery, we work closely with architects, developers, and contractors to create customized systems that combine contemporary design, technical precision, and long-term durability.',
-      whoP3: 'With more than 700 completed projects worldwide and an annual production capacity exceeding 70,000 m², Lampag is committed to quality, reliability, and innovation—bringing architectural visions to life through solutions proudly made in Germany.',
+      whoP3: 'Lampag is committed to quality, reliability, and innovation, bringing architectural visions to life through solutions proudly made in Germany.',
       
       philosophyTitle: 'Driven by Your Vision',
       philosophyDesc: 'We believe that every successful project starts with understanding our clients\' vision. By combining technical expertise with practical project experience, we create aluminium solutions that meet architectural ambitions while ensuring efficiency, reliability, and long-term value.',
@@ -120,18 +120,18 @@ export const translations = {
       serviceTitle: 'End-to-End Technical Expertise',
       serviceDesc: 'Lampag supports clients throughout the entire project lifecycle with professional engineering, technical expertise, and an experienced in-house service team.',
       
-      s1: 'Technical Consultation',
-      s1Desc: 'Early-stage technical guidance to define project requirements, profile depths, and structural feasibility.',
-      s2: 'CAD / BIM Design Support',
-      s2Desc: 'Working directly with architects to integrate profile systems smoothly into overall building plans.',
-      s3: 'System & Hardware Selection',
-      s3Desc: 'Recommending optimal aluminium profiles, glazing specifications, and automated hardware.',
-      s4: 'Design & Structural Optimization',
-      s4Desc: 'Balancing aesthetic intent with cost-efficiency, wind load calculations, and energy performance.',
-      s5: 'Technical Documentation',
-      s5Desc: 'Detailed CAD/BIM shop drawings, structural calculations, U-value certifications, and acoustic test reports.',
-      s6: 'Project Coordination & Assembly',
-      s6Desc: 'Expert technical oversight and structured installation support ensuring precise architectural execution.',
+      s1: 'Technical Consultation & CAD/BIM Design Support',
+      s1Desc: 'Early-stage technical guidance on project feasibility, profile depths, and statics, working directly with architects to integrate systems into 3D CAD/BIM building plans.',
+      s2: 'System & Hardware Selection',
+      s2Desc: 'Recommending optimal aluminium profiles, glazing specifications, and automated hardware.',
+      s3: 'Design & Structural Optimization',
+      s3Desc: 'Balancing aesthetic intent with cost-efficiency, wind load calculations, and energy performance.',
+      s4: 'Technical Documentation',
+      s4Desc: 'Detailed CAD/BIM shop drawings, structural calculations, U-value certifications, and acoustic test reports.',
+      s5: 'Project Coordination & Installation',
+      s5Desc: 'Expert technical oversight and structured installation support ensuring precise architectural execution.',
+      s6: 'Service & Maintenance',
+      s6Desc: 'For every building envelope, we compile comprehensive documentation as the foundation for technical maintenance by our factory service team, safeguarding durability and value retention for decades.',
 
       ind1: 'Commercial & Office Buildings',
       ind1Desc: 'High-durability curtain wall and entrance systems optimized for heavy usage and energy efficiency.',
@@ -246,7 +246,7 @@ export const translations = {
       heroTag: 'PORTFOLIO',
       heroTitle: 'Our Project Portfolio',
       heroDesc: 'Explore our selection of completed aluminium window, door, and façade implementations.',
-      trackRecord: 'Architectural Track Record: 700+ completed projects engineered across Europe and worldwide.',
+      trackRecord: 'Completed projects engineered across Germany, Europe, and worldwide.',
       tabAll: 'All',
       tabRes: 'Residential',
       tabCom: 'Commercial & Office',
@@ -283,7 +283,7 @@ export const translations = {
       certifiedPartner: 'CERTIFIED PARTNER',
       partOf: 'PART OF',
       schucoPartner: 'SCHÜCO PARTNER',
-      aluGroup: 'ALU GROUP',
+      aluGroup: 'Member of Alu Group',
       linksTitle: 'NAVIGATION',
       contactTitle: 'CONTACT',
       dortmund: 'Strümpenbusch 3, 44357 Dortmund',
@@ -296,7 +296,7 @@ export const translations = {
       },
       about: {
         title: 'About Us | Precision Aluminium Engineering | LAMPAG GmbH',
-        desc: 'Learn about LAMPAG GmbH, certified Schüco partner and Alu Group member delivering German engineering precision across 700+ architectural projects.'
+        desc: 'Learn about LAMPAG GmbH, certified Schüco partner and Member of Alu Group delivering German engineering precision with 50,000 m² annual capacity.'
       },
       services: {
         title: 'Engineering Services & Consultation | LAMPAG GmbH',
@@ -336,7 +336,7 @@ export const translations = {
       btnExplore: 'Unsere Lösungen entdecken',
       btnPortfolio: 'Referenzen ansehen',
       btnContact: 'Kontakt aufnehmen',
-      badge: 'Zertifizierter Schüco-Partner & Über 700+ vollendete Bauprojekte'
+      badge: 'Zertifizierter Schüco-Partner & Member of Alu Group'
     },
     home: {
       aboutTag: 'ÜBER LAMPAG',
@@ -378,7 +378,7 @@ export const translations = {
 
       whyTag: 'WARUM LAMPAG',
       whyTitle: 'Warum führende Partner auf Lampag vertrauen',
-      whyDesc: 'Bei Lampag liefern wir mehr als Aluminiumsysteme – wir bieten zuverlässige Projektlösungen basierend auf Qualität, Fachkompetenz und Partnerschaft.',
+      whyDesc: 'Bei Lampag liefern wir mehr als Aluminiumsysteme: Wir bieten zuverlässige Projektlösungen basierend auf Qualität, Fachkompetenz und Partnerschaft.',
       whyPillar1Title: 'Ingenieurgetrieben',
       whyPillar1Desc: 'Maßgeschneiderte technische Unterstützung vom Konzept bis zur Ausführung.',
       whyPillar2Title: 'Höchste Qualitätsstandards',
@@ -396,9 +396,9 @@ export const translations = {
       heroDesc: 'Ihr Partner für anspruchsvolle Architekturprojekte mit ganzheitlichen Aluminium-Ingenieurlösungen.',
       
       whoTitle: 'Wer wir sind',
-      whoP1: 'Die LAMPAG GmbH ist ein deutscher Hersteller von präzisionsgefertigten Aluminium-Fenster-, Tür- und Fassadensystemen. Als Mitglied der Alu Group verbindet Lampag deutsche Fertigungsexzellenz mit jahrzehntelanger Branchenerfahrung und einem regionalen Team mit über 50 Jahren Erfahrung im Aluminiumbau.',
+      whoP1: 'Die LAMPAG GmbH ist ein deutscher Hersteller von präzisionsgefertigten Aluminium-Fenster-, Tür- und Fassadensystemen. Als Member of Alu Group verbindet Lampag deutsche Fertigungsexzellenz mit jahrzehntelanger Branchenerfahrung und einem regionalen Team mit über 50 Jahren Erfahrung im Aluminiumbau.',
       whoP2: 'Gestützt auf modernste Produktionstechnologien und bewährte Ingenieurkompetenz liefern wir energieeffiziente Hochleistungslösungen für Wohn-, Gewerbe- und Großprojekte. Von der Konzeption über die Konstruktion bis zur Werksfertigung und Projektabwicklung schaffen wir maßgeschneiderte Systeme mit höchster Passgenauigkeit.',
-      whoP3: 'Mit mehr als 700 vollendeten Projekten weltweit und einer jährlichen Produktionskapazität von über 70.000 m² steht Lampag für Qualität, Verlässlichkeit und Innovation – Lösungen mit Stolz hergestellt in Deutschland.',
+      whoP3: 'Lampag steht für Qualität, Verlässlichkeit und Innovation: Architektonische Visionen werden durch Lösungen verwirklicht, die mit Stolz in Deutschland gefertigt werden.',
       
       philosophyTitle: 'Angetrieben von Ihrer Vision',
       philosophyDesc: 'Wir sind überzeugt, dass jedes erfolgreiche Projekt mit dem Verständnis der Vision unserer Kunden beginnt. Durch die Kombination von Fachwissen und praktischer Bauerfahrung schaffen wir wirtschaftliche Aluminiumlösungen von dauerhaftem Wert.',
@@ -438,18 +438,18 @@ export const translations = {
       serviceTitle: 'Durchgängige technische Kompetenz',
       serviceDesc: 'Lampag begleitet Bauherren und Architekten über den gesamten Lebenszyklus mit fundierter Ingenieurberatung und erfahrenen Werksteams.',
       
-      s1: 'Technische Beratung',
-      s1Desc: 'Frühzeitige ingenieurtechnische Beratung zur Definition von Machbarkeit, Profiltiefen und Statik.',
-      s2: 'Konstruktion & CAD/BIM-Entwurf',
-      s2Desc: 'Direkte Zusammenarbeit mit Architekten zur nahtlosen Systemintegration in die Gebäudeplanung.',
-      s3: 'System- & Beschlagsauswahl',
-      s3Desc: 'Empfehlung optimaler Aluminiumprofile, Verglasungen und mechatronischer Beschläge.',
-      s4: 'Konstruktive Optimierung',
-      s4Desc: 'Perfekte Balance zwischen architektonischer Ästhetik, Windlastberechnungen und Energieeffizienz.',
-      s5: 'Technische Dokumentation',
-      s5Desc: 'Detaillierte CAD/BIM-Werkstattzeichnungen, statische Berechnungen und U-Wert-Nachweise.',
-      s6: 'Projektkoordination & Montage',
-      s6Desc: 'Fachgerechte Montage und technische Bauüberwachung durch werkseigene und zertifizierte Teams.',
+      s1: 'Technische Beratung & CAD/BIM-Planung',
+      s1Desc: 'Frühzeitige ingenieurtechnische Beratung zu Machbarkeit, Profiltiefen und Statik in direkter Zusammenarbeit mit Architekten zur Integration in 3D-CAD/BIM-Gebäudepläne.',
+      s2: 'System- & Beschlagsauswahl',
+      s2Desc: 'Empfehlung optimaler Aluminiumprofile, Verglasungen und mechatronischer Beschläge.',
+      s3: 'Konstruktive Optimierung',
+      s3Desc: 'Perfekte Balance zwischen architektonischer Ästhetik, Windlastberechnungen und Energieeffizienz.',
+      s4: 'Technische Dokumentation',
+      s4Desc: 'Detaillierte CAD/BIM-Werkstattzeichnungen, statische Berechnungen und U-Wert-Nachweise.',
+      s5: 'Projektkoordination & Montage',
+      s5Desc: 'Fachgerechte Montage und technische Bauüberwachung durch werkseigene und zertifizierte Teams.',
+      s6: 'Service + Wartung',
+      s6Desc: 'Zu jeder Gebäudehülle erstellen wir eine umfassende Dokumentation. Das ist die Basis für die technische Wartung durch unseren Werkskundendienst. So sichern wir Ihnen die Beständigkeit und die Werterhaltung über Jahrzehnte.',
 
       ind1: 'Gewerbe- & Bürogebäude',
       ind1Desc: 'Hochbelastbare Fassaden- und Eingangslösungen optimiert für intensive Nutzung und Energieeffizienz.',
@@ -564,7 +564,7 @@ export const translations = {
       heroTag: 'REFERENZEN',
       heroTitle: 'Unser Projektportfolio',
       heroDesc: 'Entdecken Sie unsere realisierten Bauprojekte für Fenster, Türen und Fassaden in ganz Europa.',
-      trackRecord: 'Erfolgsbilanz: Über 700 realisierte Bauvorhaben in Deutschland und Europa.',
+      trackRecord: 'Realisierte Bauvorhaben in Deutschland, Europa und weltweit.',
       tabAll: 'Alle',
       tabRes: 'Wohnbau',
       tabCom: 'Gewerbe & Büro',
@@ -601,7 +601,7 @@ export const translations = {
       certifiedPartner: 'ZERTIFIZIERTER PARTNER',
       partOf: 'MITGLIED DER',
       schucoPartner: 'SCHÜCO PARTNER',
-      aluGroup: 'ALU GROUP',
+      aluGroup: 'Member of Alu Group',
       linksTitle: 'NAVIGATION',
       contactTitle: 'KONTAKT',
       dortmund: 'Strümpenbusch 3, 44357 Dortmund',
@@ -614,7 +614,7 @@ export const translations = {
       },
       about: {
         title: 'Über uns | Präzisions-Aluminiumbau | LAMPAG GmbH',
-        desc: 'Erfahren Sie mehr über die LAMPAG GmbH, zertifizierter Schüco-Partner und Alu Group-Mitglied mit über 700 realisierten Projekten und deutscher Ingenieurskunst.'
+        desc: 'Erfahren Sie mehr über die LAMPAG GmbH, zertifizierter Schüco-Partner und Member of Alu Group mit 50.000 m² Produktionskapazität und deutscher Ingenieurskunst.'
       },
       services: {
         title: 'Engineering & Serviceleistungen | LAMPAG GmbH',

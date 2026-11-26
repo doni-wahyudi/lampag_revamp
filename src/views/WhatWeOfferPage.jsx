@@ -2,8 +2,6 @@ import React from 'react';
 import { 
   Ruler, 
   FileText, 
-  CheckCircle2, 
-  ShieldCheck, 
   Truck, 
   Layers, 
   Building, 
@@ -15,51 +13,70 @@ import {
   MessageSquare,
   Compass,
   ClipboardCheck,
-  ChevronRight
+  ChevronRight,
+  Wrench
 } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
+import { getFolderImages } from '../data/productsData';
 import servicesHeroImg from '../assets/hero/services_hero.webp';
+import homeHeroImg from '../assets/hero/home_hero.webp';
+import aboutHeroImg from '../assets/hero/about_hero.webp';
+import portfolioHeroImg from '../assets/hero/portfolio_hero.webp';
+import productsHeroImg from '../assets/hero/products_hero.webp';
+import contactHeroImg from '../assets/hero/contact_hero.webp';
+import privatresidenzImg from '../assets/portfolio/privatresidenz.webp';
+import customUnitizedSampleImg from '../assets/Products/Custom Unitized System/custom_unitized_sample.webp';
+import kreishausImg from '../assets/Products/Aluminum Sheet Metal/metal_panel_cladding_3.webp';
+import acmBuilding2Img from '../assets/Products/Aluminum Composite Panels/acm_building_render_2.webp';
+import acmBuilding3Img from '../assets/Products/Aluminum Composite Panels/acm_building_render_3.webp';
+// High-Rise Picture Option 1 (active): '../assets/Products/Active Louver/the_bold_and_italic_louver.webp'
+// High-Rise Picture Option 2 (available in assets): '../assets/Products/Aluminum Sheet Metal/alugp_sheet_metal_fabrication.webp'
+import highRiseOption1Img from '../assets/Products/Active Louver/the_bold_and_italic_louver.webp';
 
 const WhatWeOfferPage = ({ setActivePage }) => {
   const { langCode, t } = useLanguage();
   const isGerman = langCode === 'DE';
+
+  const fws60Img = getFolderImages('FWS 60')[0] || aboutHeroImg;
+  const aws90Img = getFolderImages('AWS 90 SI')[0] || customUnitizedSampleImg;
+  const udc80Img = getFolderImages('AF UDC 80')[0] || customUnitizedSampleImg;
 
   const services = [
     {
       icon: <Ruler size={20} color="var(--lampag-green)" />,
       title: t.services.s1,
       desc: t.services.s1Desc,
-      image: 'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=600&q=80'
-    },
-    {
-      icon: <FileText size={20} color="var(--lampag-green)" />,
-      title: t.services.s2,
-      desc: t.services.s2Desc,
-      image: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=600&q=80'
+      image: servicesHeroImg
     },
     {
       icon: <Layers size={20} color="var(--lampag-green)" />,
-      title: t.services.s3,
-      desc: t.services.s3Desc,
-      image: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=600&q=80'
+      title: t.services.s2,
+      desc: t.services.s2Desc,
+      image: customUnitizedSampleImg
     },
     {
-      icon: <ShieldCheck size={20} color="var(--lampag-green)" />,
+      icon: <Compass size={20} color="var(--lampag-green)" />,
+      title: t.services.s3,
+      desc: t.services.s3Desc,
+      image: fws60Img
+    },
+    {
+      icon: <FileText size={20} color="var(--lampag-green)" />,
       title: t.services.s4,
       desc: t.services.s4Desc,
-      image: 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=600&q=80'
+      image: aws90Img
     },
     {
       icon: <Truck size={20} color="var(--lampag-green)" />,
       title: t.services.s5,
       desc: t.services.s5Desc,
-      image: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=600&q=80'
+      image: acmBuilding3Img
     },
     {
-      icon: <CheckCircle2 size={20} color="var(--lampag-green)" />,
+      icon: <Wrench size={20} color="var(--lampag-green)" />,
       title: t.services.s6,
       desc: t.services.s6Desc,
-      image: 'https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=600&q=80'
+      image: aboutHeroImg
     }
   ];
 
@@ -68,37 +85,37 @@ const WhatWeOfferPage = ({ setActivePage }) => {
       icon: <Building size={18} />,
       title: t.services.ind1,
       desc: t.services.ind1Desc,
-      image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80'
+      image: homeHeroImg
     },
     {
       icon: <Home size={18} />,
       title: t.services.ind2,
       desc: t.services.ind2Desc,
-      image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80'
+      image: privatresidenzImg
     },
     {
       icon: <Store size={18} />,
       title: t.services.ind3,
       desc: t.services.ind3Desc,
-      image: 'https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=600&q=80'
+      image: portfolioHeroImg
     },
     {
       icon: <Landmark size={18} />,
       title: t.services.ind4,
       desc: t.services.ind4Desc,
-      image: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=600&q=80'
+      image: kreishausImg
     },
     {
       icon: <Factory size={18} />,
       title: t.services.ind5,
       desc: t.services.ind5Desc,
-      image: 'https://images.unsplash.com/photo-1587293852726-70cdb56c2866?auto=format&fit=crop&w=600&q=80'
+      image: acmBuilding2Img
     },
     {
       icon: <Layers size={18} />,
       title: t.services.ind6,
       desc: t.services.ind6Desc,
-      image: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=600&q=80'
+      image: highRiseOption1Img
     }
   ];
 
@@ -109,35 +126,35 @@ const WhatWeOfferPage = ({ setActivePage }) => {
       title: t.services.step1, 
       desc: t.services.step1Desc,
       icon: <MessageSquare size={18} color="var(--lampag-green)" />,
-      image: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80'
+      image: contactHeroImg
     },
     { 
       step: '02', 
       title: t.services.step2, 
       desc: t.services.step2Desc,
       icon: <Compass size={18} color="var(--lampag-green)" />,
-      image: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=600&q=80'
+      image: servicesHeroImg
     },
     { 
       step: '03', 
       title: t.services.step3, 
       desc: t.services.step3Desc,
       icon: <Layers size={18} color="var(--lampag-green)" />,
-      image: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=600&q=80'
+      image: udc80Img
     },
     { 
       step: '04', 
       title: t.services.step4, 
       desc: t.services.step4Desc,
       icon: <ClipboardCheck size={18} color="var(--lampag-green)" />,
-      image: 'https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=600&q=80'
+      image: customUnitizedSampleImg
     },
     { 
       step: '05', 
       title: t.services.step5, 
       desc: t.services.step5Desc,
       icon: <Factory size={18} color="var(--lampag-green)" />,
-      image: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=600&q=80'
+      image: productsHeroImg
     }
   ];
 
@@ -198,54 +215,50 @@ const WhatWeOfferPage = ({ setActivePage }) => {
                 fontSize: '0.86rem',
                 color: '#e2e8f0'
               }}>
-                <strong style={{ color: 'var(--lampag-green)' }}>Turnkey Engineering:</strong> From initial CAD modeling to high-precision CNC fabrication.
+                <strong style={{ color: 'var(--lampag-green)' }}>
+                  {isGerman ? 'Ganzheitliches Engineering:' : 'Turnkey Engineering:'}
+                </strong>{' '}
+                {isGerman
+                  ? 'Von der ersten CAD/BIM-Modellierung bis zur hochpräzisen CNC-Werksfertigung.'
+                  : 'From initial CAD modeling to high-precision CNC fabrication.'}
               </div>
             </div>
 
-            <div style={{
-              position: 'relative',
-              borderRadius: 'var(--radius-md)',
-              overflow: 'hidden',
-              boxShadow: '0 20px 45px rgba(0,0,0,0.45)',
-              border: '1px solid rgba(57, 158, 82, 0.45)'
-            }}>
-              <img 
-                src={servicesHeroImg} 
-                alt={isGerman 
-                  ? "CAD- und BIM-Planungsstudio für Schüco Aluminium-Vorhangfassaden und Fenstersysteme" 
-                  : "Precision-engineered aluminium curtain wall and façade CAD BIM structural modeling studio"} 
-                style={{ width: '100%', height: '340px', objectFit: 'cover', display: 'block' }}
-              />
+            <div>
+              {/* TODO: Replace with photo inside Lampag HQ with people meeting once supplied by client (Slide 14) */}
               <div style={{
-                position: 'absolute',
-                bottom: 0,
-                left: 0,
-                right: 0,
-                background: 'linear-gradient(transparent, rgba(10, 20, 14, 0.95))',
-                padding: '16px 20px',
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center'
+                position: 'relative',
+                borderRadius: 'var(--radius-md)',
+                overflow: 'hidden',
+                boxShadow: '0 20px 45px rgba(0,0,0,0.45)',
+                border: '1px solid rgba(57, 158, 82, 0.45)'
               }}>
-                <div>
-                  <div style={{ color: '#ffffff', fontSize: '0.92rem', fontWeight: 800 }}>
-                    {isGerman ? 'CAD / BIM Fassadenstatik & Werkplanung' : 'CAD / BIM Façade Statics & Shop Drawings'}
-                  </div>
-                  <div style={{ color: '#94a3b8', fontSize: '0.74rem', fontFamily: 'var(--font-mono)' }}>
-                    {isGerman ? '20+ Ingenieure & Architekten // Hamburg & Dortmund' : '20+ Architects & Engineers // Hamburg & Dortmund'}
-                  </div>
-                </div>
+                <img 
+                  src={servicesHeroImg} 
+                  alt={isGerman 
+                    ? "CAD- und BIM-Planungsstudio für Schüco Aluminium-Vorhangfassaden und Fenstersysteme" 
+                    : "Precision-engineered aluminium curtain wall and façade CAD BIM structural modeling studio"} 
+                  style={{ width: '100%', height: '340px', objectFit: 'cover', display: 'block' }}
+                />
                 <div style={{
-                  backgroundColor: 'var(--lampag-green)',
-                  color: '#ffffff',
-                  fontSize: '0.72rem',
-                  fontWeight: 800,
-                  padding: '4px 10px',
-                  borderRadius: 'var(--radius-sm)',
-                  letterSpacing: '0.04em',
-                  textTransform: 'uppercase'
+                  position: 'absolute',
+                  bottom: 0,
+                  left: 0,
+                  right: 0,
+                  background: 'linear-gradient(transparent, rgba(10, 20, 14, 0.95))',
+                  padding: '16px 20px',
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center'
                 }}>
-                  {isGerman ? 'Planungsbüro' : 'Engineering'}
+                  <div>
+                    <div style={{ color: '#ffffff', fontSize: '0.92rem', fontWeight: 800 }}>
+                      {isGerman ? 'CAD / BIM Fassadenstatik & Werkplanung' : 'CAD / BIM Façade Statics & Shop Drawings'}
+                    </div>
+                    <div style={{ color: '#94a3b8', fontSize: '0.74rem', fontFamily: 'var(--font-mono)' }}>
+                      {isGerman ? '20+ Ingenieure & Architekten // Dortmund & Hamburg' : '20+ Architects & Engineers // Dortmund & Hamburg'}
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -258,11 +271,11 @@ const WhatWeOfferPage = ({ setActivePage }) => {
         <div className="container">
           <div className="section-header" style={{ maxWidth: '820px', marginBottom: '24px', textAlign: 'center', margin: '0 auto 24px auto' }}>
             <span style={{ fontSize: '0.78rem', fontFamily: 'var(--font-mono)', fontWeight: 700, color: 'var(--lampag-green)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
-              CAPABILITIES & SERVICES
+              {isGerman ? 'LEISTUNGEN & KOMPETENZEN' : 'CAPABILITIES & SERVICES'}
             </span>
-            <h2 style={{ fontSize: '2.1rem', fontWeight: 800, color: 'var(--text-main)', marginTop: '4px' }}>End-to-End Technical Expertise</h2>
+            <h2 style={{ fontSize: '2.1rem', fontWeight: 800, color: 'var(--text-main)', marginTop: '4px' }}>{t.services.serviceTitle}</h2>
             <p style={{ marginTop: '6px', fontSize: '0.96rem', color: '#475569', lineHeight: 1.55 }}>
-              Lampag supports clients throughout the entire project lifecycle with professional engineering and in-house fabrication.
+              {t.services.serviceDesc}
             </p>
           </div>
 
@@ -289,12 +302,11 @@ const WhatWeOfferPage = ({ setActivePage }) => {
                 e.currentTarget.style.boxShadow = 'var(--shadow-wf)';
               }}
               >
-                <div style={{ position: 'relative', height: '120px', width: '100%', overflow: 'hidden' }}>
+                <div style={{ position: 'relative', height: '120px', width: '100%', overflow: 'hidden', backgroundColor: '#0d1a12' }}>
                   <img 
                     src={item.image} 
                     alt={`${item.title} - Precision aluminium engineering and technical consultation service`} 
-                    style={{ width: '100%', height: '100%', objectFit: 'cover' }} 
-                    onError={(e) => { e.currentTarget.src = 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=600&q=80'; }}
+                    style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} 
                   />
                   <div style={{
                     position: 'absolute',
@@ -328,10 +340,10 @@ const WhatWeOfferPage = ({ setActivePage }) => {
         <div className="container">
           <div className="section-header" style={{ marginBottom: '24px', textAlign: 'center' }}>
             <span style={{ fontSize: '0.78rem', fontFamily: 'var(--font-mono)', fontWeight: 700, color: 'var(--lampag-green)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
-              SECTOR EXPERTISE
+              {isGerman ? 'BRANCHENKOMPETENZ' : 'SECTOR EXPERTISE'}
             </span>
-            <h2 style={{ fontSize: '2.1rem', fontWeight: 800, color: 'var(--text-main)', marginTop: '4px' }}>Applications Across Sectors</h2>
-            <p style={{ color: '#64748b', fontSize: '0.95rem', marginTop: '6px' }}>Adaptable aluminium solutions engineered for diverse structural requirements.</p>
+            <h2 style={{ fontSize: '2.1rem', fontWeight: 800, color: 'var(--text-main)', marginTop: '4px' }}>{t.whatweoffer.sectorsHeroTitle}</h2>
+            <p style={{ color: '#64748b', fontSize: '0.95rem', marginTop: '6px' }}>{t.whatweoffer.sectorsHeroDesc}</p>
           </div>
 
           <div className="grid-3" style={{ gap: '18px' }}>
@@ -357,12 +369,11 @@ const WhatWeOfferPage = ({ setActivePage }) => {
                 e.currentTarget.style.boxShadow = 'var(--shadow-wf)';
               }}
               >
-                <div style={{ position: 'relative', height: '120px', width: '100%', overflow: 'hidden' }}>
+                <div style={{ position: 'relative', height: '120px', width: '100%', overflow: 'hidden', backgroundColor: '#0d1a12' }}>
                   <img 
                     src={ind.image} 
                     alt={`${ind.title} - Architectural aluminium systems and building façade application`} 
-                    style={{ width: '100%', height: '100%', objectFit: 'cover' }} 
-                    onError={(e) => { e.currentTarget.src = 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=600&q=80'; }}
+                    style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} 
                   />
                   <div style={{
                     position: 'absolute',
@@ -396,13 +407,15 @@ const WhatWeOfferPage = ({ setActivePage }) => {
         <div className="container">
           <div className="section-header" style={{ marginBottom: '36px', textAlign: 'center' }}>
             <span style={{ fontSize: '0.78rem', fontFamily: 'var(--font-mono)', fontWeight: 700, color: 'var(--lampag-green)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
-              ENGINEERING ROADMAP
+              {isGerman ? 'PROJEKTABLAUF' : 'ENGINEERING ROADMAP'}
             </span>
             <h2 style={{ fontSize: '2.2rem', fontWeight: 900, color: 'var(--text-main)', marginTop: '4px' }}>
-              Our Project Delivery Process
+              {t.whatweoffer.processTitle}
             </h2>
             <p style={{ color: '#64748b', fontSize: '0.96rem', marginTop: '6px', maxWidth: '640px', margin: '6px auto 0 auto' }}>
-              Structured, transparent 5-stage engineering workflow from initial consultation to precision manufacturing delivery.
+              {isGerman
+                ? 'Strukturierter, transparenter 5-Phasen-Projektablauf von der Erstberatung bis zur präzisen Werksfertigung.'
+                : 'Structured, transparent 5-stage engineering workflow from initial consultation to precision manufacturing delivery.'}
             </p>
           </div>
 
@@ -435,12 +448,11 @@ const WhatWeOfferPage = ({ setActivePage }) => {
               >
                 <div>
                   {/* Step Image Header with Phase Badge */}
-                  <div style={{ position: 'relative', height: '90px', width: '100%', overflow: 'hidden' }}>
+                  <div style={{ position: 'relative', height: '90px', width: '100%', overflow: 'hidden', backgroundColor: '#0d1a12' }}>
                     <img 
                       src={proc.image} 
                       alt={`${proc.title} - LAMPAG engineering and fabrication milestone`} 
-                      style={{ width: '100%', height: '100%', objectFit: 'cover' }} 
-                      onError={(e) => { e.currentTarget.src = 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=600&q=80'; }}
+                      style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} 
                     />
                     <div style={{
                       position: 'absolute',
@@ -502,7 +514,7 @@ const WhatWeOfferPage = ({ setActivePage }) => {
                   fontFamily: 'var(--font-mono)',
                   color: '#94a3b8'
                 }}>
-                  <span>STAGE {proc.step}/05</span>
+                  <span>{isGerman ? 'SCHRITT' : 'STAGE'} {proc.step}/05</span>
                   {idx < deliveryProcess.length - 1 && (
                     <ChevronRight size={14} color="var(--lampag-green)" />
                   )}
@@ -514,7 +526,7 @@ const WhatWeOfferPage = ({ setActivePage }) => {
           {/* CTA Action Button */}
           <div style={{ textAlign: 'center' }}>
             <button className="btn-pill-green" onClick={handleContact} style={{ fontSize: '0.95rem', padding: '12px 28px' }}>
-              Contact Us <ArrowUpRight size={16} />
+              {t.whatweoffer.processBtn} <ArrowUpRight size={16} />
             </button>
           </div>
         </div>

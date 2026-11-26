@@ -101,11 +101,17 @@ const AboutPage = () => {
                 fontSize: '0.86rem',
                 color: '#e2e8f0'
               }}>
-                <strong style={{ color: 'var(--lampag-green)' }}>German Manufacturing Excellence:</strong> Member of Alu Group with 70,000 m² annual capacity & 700+ worldwide projects.
+                <strong style={{ color: 'var(--lampag-green)' }}>
+                  {isGerman ? 'Deutsche Fertigungsexzellenz:' : 'German Manufacturing Excellence:'}
+                </strong>{' '}
+                {isGerman
+                  ? 'Member of Alu Group mit 50.000 m² jährlicher Produktionskapazität.'
+                  : 'Member of Alu Group with 50,000 m² annual production capacity.'}
               </div>
             </div>
 
             <div>
+              {/* TODO: Replace with photo inside Lampag HQ once supplied by client (Slide 11) */}
               <div style={{
                 position: 'relative',
                 borderRadius: 'var(--radius-md)',
@@ -136,20 +142,8 @@ const AboutPage = () => {
                       {isGerman ? 'Präzisions-Profilgeometrie & Glastechnik' : 'Precision Profile Geometry & Glazing'}
                     </div>
                     <div style={{ color: '#94a3b8', fontSize: '0.74rem', fontFamily: 'var(--font-mono)' }}>
-                      {isGerman ? 'Alu Group Partnerschaft // 70.000 m² Kapazität' : 'Alu Group Network // 70,000 m² Capacity'}
+                      {isGerman ? 'Member of Alu Group // 50.000 m² Kapazität' : 'Member of Alu Group // 50,000 m² Capacity'}
                     </div>
-                  </div>
-                  <div style={{
-                    backgroundColor: 'var(--lampag-green)',
-                    color: '#ffffff',
-                    fontSize: '0.72rem',
-                    fontWeight: 800,
-                    padding: '4px 10px',
-                    borderRadius: 'var(--radius-sm)',
-                    letterSpacing: '0.04em',
-                    textTransform: 'uppercase'
-                  }}>
-                    {isGerman ? 'Präzision' : 'In-House'}
                   </div>
                 </div>
               </div>
@@ -187,6 +181,7 @@ const AboutPage = () => {
               </p>
             </div>
 
+            {/* TODO: Update stats / glance box once replacement text is received from client (Slide 12) */}
             <div style={{
               padding: '28px 32px',
               backgroundColor: '#f8fafc',
@@ -203,20 +198,28 @@ const AboutPage = () => {
                 marginBottom: '16px',
                 textTransform: 'uppercase'
               }}>
-                COMPANY AT A GLANCE
+                {isGerman ? 'UNTERNEHMEN AUF EINEN BLICK' : 'COMPANY AT A GLANCE'}
               </div>
               <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '14px' }}>
                 <li style={{ borderBottom: '1px dashed var(--border-dim)', paddingBottom: '12px' }}>
-                  <div style={{ fontSize: '1.75rem', fontWeight: 900, color: 'var(--lampag-green)' }}>700+</div>
-                  <div style={{ fontSize: '0.86rem', color: '#64748b' }}>Completed projects worldwide across residential & commercial sectors.</div>
-                </li>
-                <li style={{ borderBottom: '1px dashed var(--border-dim)', paddingBottom: '12px' }}>
-                  <div style={{ fontSize: '1.75rem', fontWeight: 900, color: 'var(--lampag-green)' }}>70,000 m²</div>
-                  <div style={{ fontSize: '0.86rem', color: '#64748b' }}>Annual production capacity with advanced Schüco CNC automation.</div>
+                  <div style={{ fontSize: '1.75rem', fontWeight: 900, color: 'var(--lampag-green)' }}>
+                    {isGerman ? '50.000 m²' : '50,000 m²'}
+                  </div>
+                  <div style={{ fontSize: '0.86rem', color: '#64748b' }}>
+                    {isGerman
+                      ? 'Jährliche Produktionskapazität mit moderner Schüco CNC-Automatisierung.'
+                      : 'Annual production capacity with advanced Schüco CNC automation.'}
+                  </div>
                 </li>
                 <li>
-                  <div style={{ fontSize: '1.75rem', fontWeight: 900, color: 'var(--lampag-green)' }}>50+ Years</div>
-                  <div style={{ fontSize: '0.86rem', color: '#64748b' }}>Regional team engineering expertise in aluminium construction.</div>
+                  <div style={{ fontSize: '1.75rem', fontWeight: 900, color: 'var(--lampag-green)' }}>
+                    {isGerman ? '50+ Jahre' : '50+ Years'}
+                  </div>
+                  <div style={{ fontSize: '0.86rem', color: '#64748b' }}>
+                    {isGerman
+                      ? 'Regionale Ingenieur- und Teamerfahrung im Aluminiumbau.'
+                      : 'Regional team engineering expertise in aluminium construction.'}
+                  </div>
                 </li>
               </ul>
 
@@ -226,9 +229,14 @@ const AboutPage = () => {
                   alt="Schüco Partner" 
                   style={{ height: '24px', width: 'auto', display: 'block', opacity: 0.85 }}
                 />
-                <div style={{ fontSize: '0.74rem', fontWeight: 800, color: 'var(--lampag-anthracite)', letterSpacing: '0.04em' }}>
-                  ALU GROUP <span style={{ color: 'var(--lampag-green)' }}>MEMBER</span>
-                </div>
+                <a
+                  href="https://alugp.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--lampag-anthracite)', letterSpacing: '0.02em', textDecoration: 'none' }}
+                >
+                  Member of <span style={{ color: 'var(--lampag-green)', fontWeight: 800 }}>Alu Group</span>
+                </a>
               </div>
             </div>
           </div>

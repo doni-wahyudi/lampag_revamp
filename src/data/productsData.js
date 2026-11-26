@@ -801,7 +801,18 @@ export const productsCatalog = [
 
 // Initialize images and fallback schuecoUrl on each product
 productsCatalog.forEach(p => {
-  p.images = getFolderImages(p.folder);
+  const imgs = getFolderImages(p.folder);
+  // Slide 22: Display finished architectural building image (2/2) first for Architectural Louver Cladding
+  if (p.id === 'architectural-louvers' && imgs.length > 1) {
+    imgs.sort((a, b) => {
+      const aIsFinished = a.includes('architectural_louver_2');
+      const bIsFinished = b.includes('architectural_louver_2');
+      if (aIsFinished && !bIsFinished) return -1;
+      if (!aIsFinished && bIsFinished) return 1;
+      return a.localeCompare(b);
+    });
+  }
+  p.images = imgs;
   p.imageUrl = p.images && p.images.length > 0 ? p.images[0] : '';
   p.schuecoUrl = p.schuecoUrlDE || p.schuecoUrlEN;
 });

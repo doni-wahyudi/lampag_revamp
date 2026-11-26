@@ -1,7 +1,8 @@
 import React, { useState, useRef } from 'react';
-import { MapPin, ArrowUpRight, ChevronLeft, ChevronRight, ShieldCheck } from 'lucide-react';
+import { MapPin, ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { portfolioProjects } from '../data/portfolioData';
+import PortfolioImageCarousel from '../components/PortfolioImageCarousel';
 import portfolioHeroImg from '../assets/hero/portfolio_hero.webp';
 
 const PortfolioPage = ({ setSelectedProject }) => {
@@ -94,11 +95,15 @@ const PortfolioPage = ({ setSelectedProject }) => {
                 fontSize: '0.86rem',
                 color: '#e2e8f0'
               }}>
-                <strong style={{ color: 'var(--lampag-green)' }}>Architectural Track Record:</strong> 700+ completed projects engineered across Europe and worldwide.
+                <strong style={{ color: 'var(--lampag-green)' }}>
+                  {isGerman ? 'Architektonische Referenzen:' : 'Architectural Track Record:'}
+                </strong>{' '}
+                {t.portfolio.trackRecord}
               </div>
             </div>
 
             <div>
+              {/* TODO: Replace with Bentley project hero photo once supplied by client (Slide 25) */}
               <div style={{
                 position: 'relative',
                 borderRadius: 'var(--radius-md)',
@@ -126,23 +131,11 @@ const PortfolioPage = ({ setSelectedProject }) => {
                 }}>
                   <div>
                     <div style={{ color: '#ffffff', fontSize: '0.92rem', fontWeight: 800 }}>
-                      {isGerman ? 'Realisierte Architektur & Fassadenprojekte' : 'Delivered Architectural Landmark Projects'}
+                      {isGerman ? 'Realisierte Fenster-, Tür- & Fassadenprojekte' : 'Architectural Window, Door & Façade References'}
                     </div>
                     <div style={{ color: '#94a3b8', fontSize: '0.74rem', fontFamily: 'var(--font-mono)' }}>
-                      {isGerman ? '700+ Internationale Referenzen // Hamburg bis USA' : '700+ Global References // Hamburg to USA'}
+                      {isGerman ? 'Präzisionsfertigung // Dortmund' : 'Precision Engineering // Dortmund, DE'}
                     </div>
-                  </div>
-                  <div style={{
-                    backgroundColor: 'var(--lampag-green)',
-                    color: '#ffffff',
-                    fontSize: '0.72rem',
-                    fontWeight: 800,
-                    padding: '4px 10px',
-                    borderRadius: 'var(--radius-sm)',
-                    letterSpacing: '0.04em',
-                    textTransform: 'uppercase'
-                  }}>
-                    {isGerman ? 'Referenzen' : '700+ Projects'}
                   </div>
                 </div>
               </div>
@@ -224,7 +217,9 @@ const PortfolioPage = ({ setSelectedProject }) => {
               borderRadius: 'var(--radius-pill)',
               border: '1px solid var(--border-dim)'
             }}>
-              Showing {filteredProjects.length === 0 ? 0 : startIndex + 1}–{Math.min(startIndex + itemsPerPage, filteredProjects.length)} of {filteredProjects.length} projects
+              {isGerman
+                ? `Zeige ${filteredProjects.length === 0 ? 0 : startIndex + 1}–${Math.min(startIndex + itemsPerPage, filteredProjects.length)} von ${filteredProjects.length} Projekten`
+                : `Showing ${filteredProjects.length === 0 ? 0 : startIndex + 1}–${Math.min(startIndex + itemsPerPage, filteredProjects.length)} of ${filteredProjects.length} projects`}
             </div>
           </div>
 
@@ -248,37 +243,12 @@ const PortfolioPage = ({ setSelectedProject }) => {
                 }}
                 onClick={() => setSelectedProject(proj)}
               >
-                <div style={{ width: '100%', height: '150px', overflow: 'hidden', borderRadius: 'var(--radius-sm)', position: 'relative' }}>
-                  <img 
-                    src={proj.image} 
-                    alt={isGerman ? (proj.titleDE || proj.title) : proj.title} 
-                    style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
-                    onError={(e) => {
-                      e.currentTarget.src = 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80';
-                    }}
-                  />
-                  {proj.isOfficialLampag && (
-                    <span style={{
-                      position: 'absolute',
-                      top: '8px',
-                      left: '8px',
-                      backgroundColor: 'var(--lampag-green)',
-                      color: '#ffffff',
-                      fontSize: '0.64rem',
-                      fontWeight: 800,
-                      padding: '2px 8px',
-                      borderRadius: 'var(--radius-sm)',
-                      textTransform: 'uppercase',
-                      boxShadow: '0 2px 6px rgba(0,0,0,0.25)',
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '4px'
-                    }}>
-                      <ShieldCheck size={11} />
-                      {isGerman ? 'LAMPAG-Referenz' : 'LAMPAG Project'}
-                    </span>
-                  )}
-                </div>
+                <PortfolioImageCarousel
+                  images={proj.images && proj.images.length > 0 ? proj.images : [proj.image]}
+                  altBase={isGerman ? (proj.titleDE || proj.title) : proj.title}
+                  height="150px"
+                  borderRadius="var(--radius-sm)"
+                />
 
                 <div style={{ marginTop: '14px', display: 'flex', flexDirection: 'column', flex: 1, justifyContent: 'space-between' }}>
                   <div>
@@ -318,7 +288,7 @@ const PortfolioPage = ({ setSelectedProject }) => {
                       alignItems: 'center'
                     }}>
                       <div>
-                        <strong style={{ color: 'var(--text-main)' }}>Systems:</strong>{' '}
+                        <strong style={{ color: 'var(--text-main)' }}>{isGerman ? 'Systeme:' : 'Systems:'}</strong>{' '}
                         <span style={{ color: 'var(--lampag-green-dark)', fontWeight: 700 }}>{isGerman ? (proj.systemsDE || proj.systems) : proj.systems}</span>
                       </div>
                     </div>

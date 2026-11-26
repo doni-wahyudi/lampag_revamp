@@ -1,9 +1,32 @@
+import { getFolderImages } from './productsData';
 import privatresidenzImg from '../assets/portfolio/privatresidenz.webp';
 import santaPonsaImg from '../assets/portfolio/santa_ponsa.webp';
-import cottageStreetImg from '../assets/portfolio/cottage_street.webp';
 import bismarckhausImg from '../assets/portfolio/bismarckhaus.webp';
 import spreeStudiosImg from '../assets/portfolio/spree_studios.webp';
+import portfolioHeroImg from '../assets/hero/portfolio_hero.webp';
+import acmBuilding3Img from '../assets/Products/Aluminum Composite Panels/acm_building_render_3.webp';
 
+const uniqueImgs = (arr) => Array.from(new Set(arr.filter(Boolean)));
+
+const alsterImgs = uniqueImgs([
+  ...getFolderImages('AS PD 75 HI').slice(0, 1),
+  ...getFolderImages('ASE80').slice(0, 1),
+  ...getFolderImages('AWS 90 SI').slice(0, 1)
+]);
+
+const dortmundImgs = uniqueImgs([
+  acmBuilding3Img,
+  ...getFolderImages('FWS 50.SG').slice(0, 1),
+  ...getFolderImages('FWS 50').slice(0, 1)
+]);
+
+const alpineImgs = uniqueImgs([
+  portfolioHeroImg,
+  ...getFolderImages('AF UDC 80').slice(0, 1),
+  ...getFolderImages('ASE 67 PD').slice(0, 1)
+]);
+
+// TODO: Update portfolio project list & photos once separate reference list is supplied by client (Slides 25-26)
 export const portfolioProjects = [
   {
     id: 'privatresidenz-hamburg',
@@ -17,6 +40,11 @@ export const portfolioProjects = [
     isOfficialLampag: true,
     lampagUrl: 'https://lampag.com/privat-residenz/',
     image: privatresidenzImg,
+    images: uniqueImgs([
+      privatresidenzImg,
+      ...getFolderImages('AWS 75 SI').slice(0, 2),
+      ...getFolderImages('ASE60').slice(0, 1)
+    ]),
     systems: 'Schüco AWS 75 Windows & Schüco ASS 70 Sliding Doors',
     systemsDE: 'Schüco AWS 75 Fenster & Schüco ASS 70 Schiebetüren',
     glass: 'Triple Glazing Ug 0.5',
@@ -40,6 +68,11 @@ export const portfolioProjects = [
     isOfficialLampag: true,
     lampagUrl: 'https://lampag.com/santa-ponsa/',
     image: santaPonsaImg,
+    images: uniqueImgs([
+      santaPonsaImg,
+      ...getFolderImages('AS 75 FD').slice(0, 2),
+      ...getFolderImages('AWS 70 HI').slice(0, 1)
+    ]),
     systems: 'Schüco AWS 70.HI Windows & Schüco ASS 70.FD Folding Doors',
     systemsDE: 'Schüco AWS 70.HI Fenster & Schüco ASS 70.FD Falttüren',
     glass: 'Double Glazing Ug 1.0 & Warema Solar Blinds',
@@ -49,28 +82,6 @@ export const portfolioProjects = [
     architectDE: 'Mediterranes Architekturbüro',
     summary: 'Contemporary Mediterranean luxury villa in Santa Ponsa combining thermal Schüco AWS 70.HI profiles with expansive Schüco ASS 70.FD folding sliding doors and integrated Warema solar louvers for seamless open-air coastal living.',
     summaryDE: 'Zeitgenössische Luxusvilla in Santa Ponsa, Mallorca, mit Schüco AWS 70.HI Fenstern, raumhohen Schüco ASS 70.FD Falttüren und automatisierten Warema Raffstore-Jalousien für nahtloses Innen-Außen-Wohnen am Mittelmeer.'
-  },
-  {
-    id: 'cottage-street-jersey-city',
-    title: '26 Cottage Street High-Rise',
-    titleDE: '26 Cottage Street Wohnturm',
-    location: '26 Cottage St., Jersey City, NJ, USA',
-    locationDE: '26 Cottage St., Jersey City, NJ, USA',
-    sectorId: 'commercial',
-    sector: 'Commercial & Multi-Family',
-    sectorDE: 'Gewerbe & Geschosswohnbau',
-    isOfficialLampag: true,
-    lampagUrl: 'https://lampag.com/cottage-street/',
-    image: cottageStreetImg,
-    systems: 'Schüco AWS 70.HI Windows & All-Glass Aluminium Railings',
-    systemsDE: 'Schüco AWS 70.HI Fenster & Ganzglasgeländer Alu',
-    glass: 'Double Glazing Ug 1.0 (Acoustic Rated)',
-    glassDE: 'Zweifachglas Ug 1,0 (Schallschutz)',
-    completion: '2021',
-    architect: 'C3D Architects (New York)',
-    architectDE: 'C3D Architects (New York)',
-    summary: 'Prominent urban residential high-rise in Jersey City designed by C3D Architects, featuring high-performance acoustic Schüco AWS 70.HI double-glazed window assemblies and seamless aluminium all-glass balustrades.',
-    summaryDE: 'Markanter urbaner Wohnturm in Jersey City, entworfen von C3D Architects, mit schallgedämmten Schüco AWS 70.HI Zweifachglas-Fenstern und rahmenlosen Aluminium-Ganzglasgeländern für maximale Transparenz.'
   },
   {
     id: 'bismarckhaus-stuttgart',
@@ -84,6 +95,11 @@ export const portfolioProjects = [
     isOfficialLampag: true,
     lampagUrl: 'https://lampag.com/bismarckhaus/',
     image: bismarckhausImg,
+    images: uniqueImgs([
+      bismarckhausImg,
+      ...getFolderImages('AWS 75 SI').slice(0, 1),
+      ...getFolderImages('ASE80').slice(0, 1)
+    ]),
     systems: 'Schüco AWS 75.SI Windows & Schüco ASS 70.HI Sliding Systems',
     systemsDE: 'Schüco AWS 75.SI Fenster & Schüco ASS 70.HI Schiebetüren',
     glass: 'Triple Glazing Ug 0.5 (Solar Control)',
@@ -106,6 +122,11 @@ export const portfolioProjects = [
     isOfficialLampag: true,
     lampagUrl: 'https://lampag.com/spree-studios/',
     image: spreeStudiosImg,
+    images: uniqueImgs([
+      spreeStudiosImg,
+      ...getFolderImages('AWS 60 CV').slice(0, 1),
+      ...getFolderImages('FWS 50').slice(0, 1)
+    ]),
     systems: 'Schüco AWS 57.RO Motorized Roof Windows & Schüco AWS 75 Façades',
     systemsDE: 'Schüco AWS 57.RO Motorisierte Dachfenster & Schüco AWS 75 Fensterfassaden',
     glass: 'High-Performance Solar Control Glazing',
@@ -126,7 +147,8 @@ export const portfolioProjects = [
     sector: 'Residential',
     sectorDE: 'Wohnungsbau',
     isOfficialLampag: false,
-    image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80',
+    image: alsterImgs[0],
+    images: alsterImgs,
     systems: 'Schüco ASE 80.HI Panoramic Sliding Doors & AWS 90.SI+ Windows',
     systemsDE: 'Schüco ASE 80.HI Panorama-Schiebetüren & AWS 90.SI+ Fenster',
     glass: 'Acoustic Triple Glazing Ug 0.5',
@@ -147,7 +169,8 @@ export const portfolioProjects = [
     sector: 'Commercial & Office',
     sectorDE: 'Gewerbe & Bürogebäude',
     isOfficialLampag: false,
-    image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80',
+    image: dortmundImgs[0],
+    images: dortmundImgs,
     systems: 'Schüco FWS 50.SG Structural Glazing Façade & ADS 75 Doors',
     systemsDE: 'Schüco FWS 50.SG Structural-Glazing-Fassade & ADS 75 Türen',
     glass: 'Solar Reflective Neutral Glazing',
@@ -168,7 +191,8 @@ export const portfolioProjects = [
     sector: 'Hospitality & Leisure',
     sectorDE: 'Hotel- & Ferienresort',
     isOfficialLampag: false,
-    image: 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1200&q=80',
+    image: alpineImgs[0],
+    images: alpineImgs,
     systems: 'Schüco AF UDC 80 Unitized Façade & AD UP 75 Doors',
     systemsDE: 'Schüco AF UDC 80 Elementfassade & AD UP 75 Türen',
     glass: 'Triple Low-E Alpine Climate Glazing',

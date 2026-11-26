@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Mail, Phone, Printer, MapPin, Globe, Share2, Upload, CheckCircle2, Send } from 'lucide-react';
+import { Mail, MapPin, Globe, Share2, Upload, CheckCircle2, Send } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 import contactHeroImg from '../assets/hero/contact_hero.webp';
 
@@ -73,11 +73,17 @@ const ContactPage = () => {
                 fontSize: '0.9rem',
                 color: '#e2e8f0'
               }}>
-                <strong style={{ color: 'var(--lampag-green)' }}>Engineering Desk:</strong> Our technical drafting team is ready to analyze CAD/BIM specifications and issue project estimations.
+                <strong style={{ color: 'var(--lampag-green)' }}>
+                  {isGerman ? 'Technisches Büro Dortmund:' : 'Engineering Desk:'}
+                </strong>{' '}
+                {isGerman
+                  ? 'Unser technisches Planungsteam in Dortmund analysiert Ihre CAD/BIM-Unterlagen und erstellt präzise Projektkalkulationen.'
+                  : 'Our technical drafting team in Dortmund is ready to analyze CAD/BIM specifications and issue project estimations.'}
               </div>
             </div>
 
             <div>
+              {/* TODO: Replace with photo of Lampag HQ in Dortmund once supplied by client (Slide 28) */}
               <div style={{
                 position: 'relative',
                 borderRadius: 'var(--radius-md)',
@@ -88,8 +94,8 @@ const ContactPage = () => {
                 <img 
                   src={contactHeroImg} 
                   alt={isGerman 
-                    ? "Moderner Unternehmenshauptsitz und Architekturgebäude am Neuen Wall Hamburg" 
-                    : "Modern architectural corporate headquarters building entrance on Neuer Wall Hamburg"} 
+                    ? "LAMPAG Hauptsitz & Werk in Dortmund" 
+                    : "LAMPAG Headquarters & Factory building in Dortmund"} 
                   style={{ width: '100%', height: '340px', objectFit: 'cover', display: 'block' }}
                 />
                 <div style={{
@@ -105,23 +111,11 @@ const ContactPage = () => {
                 }}>
                   <div>
                     <div style={{ color: '#ffffff', fontSize: '0.92rem', fontWeight: 800 }}>
-                      {isGerman ? 'LAMPAG Zentrale Neuer Wall Hamburg' : 'LAMPAG Headquarters Neuer Wall Hamburg'}
+                      {isGerman ? 'LAMPAG Hauptsitz & Werk Dortmund' : 'LAMPAG Headquarters & Factory Dortmund'}
                     </div>
                     <div style={{ color: '#94a3b8', fontSize: '0.74rem', fontFamily: 'var(--font-mono)' }}>
-                      {isGerman ? 'Persönliche Beratung & Technische Kalkulation' : 'Personal Consultation & Estimations'}
+                      Strümpenbusch 3, 44357 Dortmund
                     </div>
-                  </div>
-                  <div style={{
-                    backgroundColor: 'var(--lampag-green)',
-                    color: '#ffffff',
-                    fontSize: '0.72rem',
-                    fontWeight: 800,
-                    padding: '4px 10px',
-                    borderRadius: 'var(--radius-sm)',
-                    letterSpacing: '0.04em',
-                    textTransform: 'uppercase'
-                  }}>
-                    {isGerman ? 'Zentrale' : 'Hamburg HQ'}
                   </div>
                 </div>
               </div>
@@ -171,10 +165,11 @@ const ContactPage = () => {
               ) : (
                 <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
                   <div>
-                    <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, marginBottom: '6px', color: 'var(--text-main)' }}>
+                    <label htmlFor="contact-fullname" style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, marginBottom: '6px', color: 'var(--text-main)' }}>
                       {t.contact.fieldName}
                     </label>
                     <input 
+                      id="contact-fullname"
                       type="text"
                       required
                       placeholder="e.g. Alexander Weber"
@@ -186,18 +181,18 @@ const ContactPage = () => {
                         borderRadius: 'var(--radius-sm)',
                         border: '1px solid var(--border-dim)',
                         fontSize: '0.92rem',
-                        fontFamily: 'var(--font-sans)',
-                        outline: 'none'
+                        fontFamily: 'var(--font-sans)'
                       }}
                     />
                   </div>
 
                   <div className="grid-2" style={{ gap: '16px' }}>
                     <div>
-                      <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, marginBottom: '6px', color: 'var(--text-main)' }}>
-                        Email Address *
+                      <label htmlFor="contact-email" style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, marginBottom: '6px', color: 'var(--text-main)' }}>
+                        {t.contact.fieldEmail}
                       </label>
                       <input 
+                        id="contact-email"
                         type="email"
                         required
                         placeholder="weber@architects.de"
@@ -208,17 +203,17 @@ const ContactPage = () => {
                           padding: '10px 14px',
                           borderRadius: 'var(--radius-sm)',
                           border: '1px solid var(--border-dim)',
-                          fontSize: '0.92rem',
-                          outline: 'none'
+                          fontSize: '0.92rem'
                         }}
                       />
                     </div>
 
                     <div>
-                      <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, marginBottom: '6px', color: 'var(--text-main)' }}>
-                        Company / Firm Name
+                      <label htmlFor="contact-company" style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, marginBottom: '6px', color: 'var(--text-main)' }}>
+                        {t.contact.fieldCompany}
                       </label>
                       <input 
+                        id="contact-company"
                         type="text"
                         placeholder="Weber Architekten GmbH"
                         value={formData.company}
@@ -228,18 +223,18 @@ const ContactPage = () => {
                           padding: '10px 14px',
                           borderRadius: 'var(--radius-sm)',
                           border: '1px solid var(--border-dim)',
-                          fontSize: '0.92rem',
-                          outline: 'none'
+                          fontSize: '0.92rem'
                         }}
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, marginBottom: '6px', color: 'var(--text-main)' }}>
-                      Project Type
+                    <label htmlFor="contact-project-type" style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, marginBottom: '6px', color: 'var(--text-main)' }}>
+                      {t.contact.fieldProjectType}
                     </label>
                     <select
+                      id="contact-project-type"
                       value={formData.projectType}
                       onChange={e => setFormData({ ...formData, projectType: e.target.value })}
                       style={{
@@ -251,21 +246,24 @@ const ContactPage = () => {
                         backgroundColor: '#ffffff'
                       }}
                     >
-                      <option value="Residential">Residential Development</option>
-                      <option value="Commercial">Commercial & Office</option>
-                      <option value="Mixed-Use">Mixed-Use Development</option>
-                      <option value="Other">Other Architectural Application</option>
+                      <option value="Residential">{isGerman ? 'Wohnungsbau' : 'Residential Development'}</option>
+                      <option value="Commercial">{isGerman ? 'Gewerbe- & Bürogebäude' : 'Commercial & Office'}</option>
+                      <option value="Mixed-Use">{isGerman ? 'Gemischte Nutzung (Mixed-Use)' : 'Mixed-Use Development'}</option>
+                      <option value="Other">{isGerman ? 'Sonstige Bauvorhaben' : 'Other Architectural Application'}</option>
                     </select>
                   </div>
 
                   <div>
-                    <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, marginBottom: '6px', color: 'var(--text-main)' }}>
-                      Message / Project Inquiry *
+                    <label htmlFor="contact-message" style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, marginBottom: '6px', color: 'var(--text-main)' }}>
+                      {t.contact.fieldMessage}
                     </label>
                     <textarea 
+                      id="contact-message"
                       rows={4}
                       required
-                      placeholder="Specify profile preferences, glazing dimensions, or project scope..."
+                      placeholder={isGerman
+                        ? 'Nennen Sie Profilsysteme, Verglasungswünsche oder den Projektumfang...'
+                        : 'Specify profile preferences, glazing dimensions, or project scope...'}
                       value={formData.message}
                       onChange={e => setFormData({ ...formData, message: e.target.value })}
                       style={{
@@ -274,8 +272,7 @@ const ContactPage = () => {
                         borderRadius: 'var(--radius-sm)',
                         border: '1px solid var(--border-dim)',
                         fontSize: '0.92rem',
-                        fontFamily: 'var(--font-sans)',
-                        outline: 'none'
+                        fontFamily: 'var(--font-sans)'
                       }}
                     />
                   </div>
@@ -288,17 +285,17 @@ const ContactPage = () => {
                     textAlign: 'center',
                     backgroundColor: '#f8fafc'
                   }}>
-                    <Upload size={20} color="var(--lampag-green)" style={{ marginBottom: '4px' }} />
+                    <Upload size={20} color="var(--lampag-green)" style={{ marginBottom: '4px' }} aria-hidden="true" />
                     <div style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--text-main)' }}>
-                      File Attachment Option
+                      {isGerman ? 'Dateianhang (Optional)' : 'File Attachment Option'}
                     </div>
                     <div style={{ fontSize: '0.78rem', color: '#64748b' }}>
-                      Upload CAD drawings / project specifications PDF (Max 25MB)
+                      {t.contact.fileUpload}
                     </div>
                   </div>
 
                   <button type="submit" className="btn-pill-green" style={{ marginTop: '8px', width: '100%' }}>
-                    Send Project Inquiry <Send size={16} />
+                    {t.contact.btnSubmit} <Send size={16} aria-hidden="true" />
                   </button>
                 </form>
               )}
@@ -330,48 +327,37 @@ const ContactPage = () => {
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '18px', fontSize: '0.92rem' }}>
                   <div style={{ display: 'flex', gap: '14px', alignItems: 'flex-start' }}>
                     <div style={{ width: '32px', height: '32px', backgroundColor: 'var(--lampag-green)', borderRadius: 'var(--radius-sm)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, marginTop: '2px' }}>
-                      <MapPin size={16} color="#ffffff" />
+                      <MapPin size={16} color="#ffffff" aria-hidden="true" />
                     </div>
                     <div>
-                      <strong style={{ color: 'var(--text-main)' }}>Hamburg Office:</strong><br />
-                      Neuer Wall 2-6, 20354 Hamburg, Germany
+                      <strong style={{ color: 'var(--text-main)' }}>
+                        {isGerman ? 'Hauptsitz & Werk Dortmund:' : 'Dortmund HQ & Factory:'}
+                      </strong><br />
+                      Strümpenbusch 3, 44357 Dortmund, {isGerman ? 'Deutschland' : 'Germany'}
                     </div>
                   </div>
 
                   <div style={{ display: 'flex', gap: '14px', alignItems: 'flex-start' }}>
                     <div style={{ width: '32px', height: '32px', backgroundColor: 'var(--lampag-green)', borderRadius: 'var(--radius-sm)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, marginTop: '2px' }}>
-                      <MapPin size={16} color="#ffffff" />
+                      <MapPin size={16} color="#ffffff" aria-hidden="true" />
                     </div>
                     <div>
-                      <strong style={{ color: 'var(--text-main)' }}>Dortmund Facility:</strong><br />
-                      Strümpenbusch 3, 44357 Dortmund, Germany
+                      <strong style={{ color: 'var(--text-main)' }}>
+                        {isGerman ? 'Büro Hamburg:' : 'Hamburg Office:'}
+                      </strong><br />
+                      Neuer Wall 2-6, 20354 Hamburg, {isGerman ? 'Deutschland' : 'Germany'}
                     </div>
                   </div>
 
                   <div style={{ display: 'flex', gap: '14px', alignItems: 'center' }}>
                     <div style={{ width: '32px', height: '32px', backgroundColor: 'var(--lampag-green)', borderRadius: 'var(--radius-sm)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                      <Phone size={16} color="#ffffff" />
+                      <Mail size={16} color="#ffffff" aria-hidden="true" />
                     </div>
                     <div>
-                      <strong style={{ color: 'var(--text-main)' }}>{t.contact.phoneLabel || 'Phone:'}</strong> +49 040 571 996 390
-                    </div>
-                  </div>
-
-                  <div style={{ display: 'flex', gap: '14px', alignItems: 'center' }}>
-                    <div style={{ width: '32px', height: '32px', backgroundColor: 'var(--lampag-green)', borderRadius: 'var(--radius-sm)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                      <Printer size={16} color="#ffffff" />
-                    </div>
-                    <div>
-                      <strong style={{ color: 'var(--text-main)' }}>{t.contact.faxLabel || 'Fax:'}</strong> +49 040 571 996 381
-                    </div>
-                  </div>
-
-                  <div style={{ display: 'flex', gap: '14px', alignItems: 'center' }}>
-                    <div style={{ width: '32px', height: '32px', backgroundColor: 'var(--lampag-green)', borderRadius: 'var(--radius-sm)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                      <Mail size={16} color="#ffffff" />
-                    </div>
-                    <div>
-                      <strong style={{ color: 'var(--text-main)' }}>{t.contact.emailLabel || 'Email:'}</strong> info@lampag.com
+                      <strong style={{ color: 'var(--text-main)' }}>{t.contact.emailLabel || 'Email:'}</strong>{' '}
+                      <a href="mailto:info@lampag.com" style={{ color: 'var(--lampag-green-dark)', fontWeight: 700, textDecoration: 'none' }}>
+                        info@lampag.com
+                      </a>
                     </div>
                   </div>
                 </div>
@@ -432,8 +418,8 @@ const ContactPage = () => {
                 height: '190px'
               }}>
                 <iframe
-                  title="LAMPAG GmbH Neuer Wall Hamburg Location"
-                  src="https://maps.google.com/maps?q=Neuer%20Wall%202-6,%2020354%20Hamburg,%20Germany&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                  title={isGerman ? "LAMPAG GmbH Hauptsitz & Werk Dortmund Standort" : "LAMPAG GmbH Headquarters & Factory Dortmund Location"}
+                  src="https://maps.google.com/maps?q=Str%C3%BCmpenbusch%203,%2044357%20Dortmund,%20Germany&t=&z=15&ie=UTF8&iwloc=&output=embed"
                   width="100%"
                   height="100%"
                   style={{ border: 0, display: 'block' }}

@@ -3,8 +3,11 @@ import { ShieldCheck, Cpu, Layers, ArrowUpRight, ChevronLeft, ChevronRight } fro
 import { useLanguage } from '../i18n/LanguageContext';
 import { productsCatalog } from '../data/productsData';
 import { portfolioProjects } from '../data/portfolioData';
+import PortfolioImageCarousel from '../components/PortfolioImageCarousel';
 import homeHeroImg from '../assets/hero/home_hero.webp';
 import aboutHeroImg from '../assets/hero/about_hero.webp';
+import contactHeroImg from '../assets/hero/contact_hero.webp';
+import portfolioHeroImg from '../assets/hero/portfolio_hero.webp';
 
 const HomePage = ({ setActivePage, setSelectedProduct, setSelectedProject }) => {
   const { langCode, t } = useLanguage();
@@ -124,6 +127,7 @@ const HomePage = ({ setActivePage, setSelectedProduct, setSelectedProject }) => 
             </div>
 
             <div>
+              {/* TODO: Replace with Lampag Dortmund Factory photo once supplied by client (Slide 7) */}
               <div style={{
                 position: 'relative',
                 borderRadius: 'var(--radius-md)',
@@ -154,20 +158,8 @@ const HomePage = ({ setActivePage, setSelectedProduct, setSelectedProject }) => 
                       {isGerman ? 'Schüco Fassadenbau & Fensterwerke' : 'Schüco Façade & Window Engineering'}
                     </div>
                     <div style={{ color: '#94a3b8', fontSize: '0.74rem', fontFamily: 'var(--font-mono)' }}>
-                      {isGerman ? 'Deutsche Ingenieurskunst // Neuer Wall Hamburg' : 'German Engineering // Hamburg, DE'}
+                      {isGerman ? 'Deutsche Ingenieurskunst // Dortmund' : 'German Engineering // Dortmund, DE'}
                     </div>
-                  </div>
-                  <div style={{
-                    backgroundColor: 'var(--lampag-green)',
-                    color: '#ffffff',
-                    fontSize: '0.72rem',
-                    fontWeight: 800,
-                    padding: '4px 10px',
-                    borderRadius: 'var(--radius-sm)',
-                    letterSpacing: '0.04em',
-                    textTransform: 'uppercase'
-                  }}>
-                    {isGerman ? 'Zertifiziert' : 'Certified'}
                   </div>
                 </div>
               </div>
@@ -192,6 +184,7 @@ const HomePage = ({ setActivePage, setSelectedProduct, setSelectedProject }) => 
             {t.home.aboutTag}
           </span>
 
+          {/* TODO: Replace with Lampag project photo once supplied by client (Slide 8) */}
           <div style={{
             margin: '0 auto 24px auto',
             maxWidth: '680px',
@@ -221,17 +214,6 @@ const HomePage = ({ setActivePage, setSelectedProduct, setSelectedProject }) => 
             }}>
               <span style={{ color: '#ffffff', fontSize: '0.85rem', fontWeight: 700 }}>
                 {isGerman ? 'Präzisionsfertigung & Fassadenbau' : 'Precision Engineering & Façade Construction'}
-              </span>
-              <span style={{
-                backgroundColor: 'var(--lampag-green)',
-                color: '#ffffff',
-                fontSize: '0.68rem',
-                fontWeight: 800,
-                padding: '2px 8px',
-                borderRadius: 'var(--radius-sm)',
-                textTransform: 'uppercase'
-              }}>
-                {isGerman ? 'Schüco Partner' : 'Schüco Partner'}
               </span>
             </div>
           </div>
@@ -264,7 +246,7 @@ const HomePage = ({ setActivePage, setSelectedProduct, setSelectedProject }) => 
                 display: 'block',
                 marginBottom: '6px'
               }}>
-                ALUMINIUM CAPABILITIES
+                {isGerman ? 'ALUMINIUM-SYSTEMKOMPETENZ' : 'ALUMINIUM CAPABILITIES'}
               </span>
               <h2 style={{
                 fontSize: '2.2rem',
@@ -283,7 +265,7 @@ const HomePage = ({ setActivePage, setSelectedProduct, setSelectedProject }) => 
                 className="btn-pill-green"
                 onClick={() => handleNavigate('product')}
               >
-                Explore Product Catalog <ArrowUpRight size={18} />
+                {isGerman ? 'Produktkatalog entdecken' : 'Explore Product Catalog'} <ArrowUpRight size={18} />
               </button>
             </div>
 
@@ -342,7 +324,7 @@ const HomePage = ({ setActivePage, setSelectedProduct, setSelectedProject }) => 
       {/* SECTION 3: LIFECYCLE STAGE SUPPORT - FULL SCREEN 4 */}
       <section className="screen-section" style={{
         position: 'relative',
-        backgroundImage: 'url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=80")',
+        backgroundImage: `url("${contactHeroImg}")`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         borderBottom: '1px solid var(--border-dim)'
@@ -388,7 +370,7 @@ const HomePage = ({ setActivePage, setSelectedProduct, setSelectedProject }) => 
               onClick={() => handleNavigate('services')}
               style={{ fontSize: '0.88rem', padding: '10px 20px' }}
             >
-              Explore Full Engineering Services <ArrowUpRight size={16} />
+              {isGerman ? 'Alle Ingenieurleistungen ansehen' : 'Explore Full Engineering Services'} <ArrowUpRight size={16} />
             </button>
           </div>
         </div>
@@ -440,49 +422,12 @@ const HomePage = ({ setActivePage, setSelectedProduct, setSelectedProject }) => 
                   transition: 'all 0.3s ease'
                 }}
               >
-                <div style={{
-                  height: '140px',
-                  position: 'relative',
-                  overflow: 'hidden'
-                }}>
-                  <img
-                    src={proj.image}
-                    alt={`${proj.title} - ${proj.systems} architectural aluminium installation in ${proj.location}`}
-                    style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
-                  />
-                  {proj.isOfficialLampag ? (
-                    <span style={{
-                      position: 'absolute',
-                      top: '8px',
-                      left: '8px',
-                      backgroundColor: 'var(--lampag-green)',
-                      color: '#ffffff',
-                      fontSize: '0.66rem',
-                      fontWeight: 800,
-                      padding: '2px 8px',
-                      borderRadius: 'var(--radius-sm)',
-                      textTransform: 'uppercase',
-                      boxShadow: '0 2px 6px rgba(0,0,0,0.2)'
-                    }}>
-                      {isGerman ? 'LAMPAG-Referenz' : 'LAMPAG Project'}
-                    </span>
-                  ) : idx === 0 && (
-                    <span style={{
-                      position: 'absolute',
-                      top: '8px',
-                      left: '8px',
-                      backgroundColor: 'var(--lampag-green)',
-                      color: '#ffffff',
-                      fontSize: '0.66rem',
-                      fontWeight: 800,
-                      padding: '2px 8px',
-                      borderRadius: 'var(--radius-sm)',
-                      textTransform: 'uppercase'
-                    }}>
-                      {isGerman ? 'Highlight' : 'Featured'}
-                    </span>
-                  )}
-                </div>
+                <PortfolioImageCarousel
+                  images={proj.images && proj.images.length > 0 ? proj.images : [proj.image]}
+                  altBase={`${isGerman ? (proj.titleDE || proj.title) : proj.title} - ${isGerman ? (proj.systemsDE || proj.systems) : proj.systems}`}
+                  height="140px"
+                  borderRadius="0"
+                />
                 <div style={{ padding: '14px', display: 'flex', flexDirection: 'column', flex: 1, justifyContent: 'space-between' }}>
                   <div>
                     <span style={{
@@ -704,7 +649,7 @@ const HomePage = ({ setActivePage, setSelectedProduct, setSelectedProject }) => 
         backgroundColor: '#0a140e',
         color: '#ffffff',
         borderTop: '2px solid var(--lampag-green)',
-        backgroundImage: 'linear-gradient(rgba(10, 20, 14, 0.88), rgba(10, 20, 14, 0.94)), url("https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1600&q=80")',
+        backgroundImage: `linear-gradient(rgba(10, 20, 14, 0.88), rgba(10, 20, 14, 0.94)), url("${portfolioHeroImg}")`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         textAlign: 'center'

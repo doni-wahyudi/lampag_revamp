@@ -52,7 +52,7 @@ const ProductsPage = ({ setSelectedProduct }) => {
 
   const categoryHeadings = {
     windows: {
-      name: isGerman ? '4.1 Aluminium-Fenster' : '4.1 Aluminium Windows',
+      name: isGerman ? 'Aluminium-Fenster' : 'Aluminium Windows',
       tagline: t.products?.tabWindowsTag || (isGerman 
         ? 'Hochleistungssysteme für moderne Architekturräume.' 
         : 'High-performance systems for modern architectural spaces.'),
@@ -61,7 +61,7 @@ const ProductsPage = ({ setSelectedProduct }) => {
         : 'High-performance window systems designed to provide excellent thermal insulation, durability, security, and contemporary aesthetics. Designed for both residential and commercial applications, our window systems combine slim sightlines with exceptional weather resistance and energy efficiency.')
     },
     doors: {
-      name: isGerman ? '4.2 Aluminium-Türen' : '4.2 Aluminium Doors',
+      name: isGerman ? 'Aluminium-Türen' : 'Aluminium Doors',
       tagline: t.products?.tabDoorsTag || (isGerman 
         ? 'Kombination aus Funktionalität, Sicherheit und architektonischer Eleganz.' 
         : 'Combining functionality, security, and architectural elegance.'),
@@ -70,7 +70,7 @@ const ProductsPage = ({ setSelectedProduct }) => {
         : 'Entrance, sliding, folding, and commercial door systems that combine functionality, safety, and elegant design. Engineered for smooth operation and long-lasting durability, our door systems offer seamless transitions between indoor and outdoor environments.')
     },
     facades: {
-      name: isGerman ? '4.3 Vorhang- & Elementfassaden' : '4.3 Curtain Wall & Façade Systems',
+      name: isGerman ? 'Vorhang- & Elementfassaden' : 'Curtain Wall & Façade Systems',
       tagline: t.products?.tabFacadesTag || (isGerman 
         ? 'Maximaler Lichteinfall bei optimaler thermischer und statischer Leistung.' 
         : 'Maximizing natural light while optimizing thermal and structural performance.'),
@@ -79,7 +79,7 @@ const ProductsPage = ({ setSelectedProduct }) => {
         : 'Modern façade solutions that maximize natural light while delivering structural performance, energy efficiency, and architectural flexibility. Our curtain wall systems allow for ambitious exterior designs that meet rigorous environmental and acoustic standards.')
     },
     custom: {
-      name: isGerman ? '4.4 Maßgeschneiderte Sonderlösungen' : '4.4 Customized Aluminium Solutions',
+      name: isGerman ? 'Maßgeschneiderte Sonderlösungen' : 'Customized Aluminium Solutions',
       tagline: t.products?.tabCustomTag || (isGerman 
         ? 'Bespoke-Systeme für komplexe architektonische Herausforderungen.' 
         : 'Bespoke systems tailored to complex architectural challenges.'),
@@ -162,6 +162,7 @@ const ProductsPage = ({ setSelectedProduct }) => {
             </div>
 
             <div>
+              {/* TODO: Replace with Lampag factory & CNC machinery photo once supplied by client (Slide 19) */}
               <div style={{
                 position: 'relative',
                 borderRadius: 'var(--radius-md)',
@@ -194,18 +195,6 @@ const ProductsPage = ({ setSelectedProduct }) => {
                     <div style={{ color: '#94a3b8', fontSize: '0.74rem', fontFamily: 'var(--font-mono)' }}>
                       {isGerman ? 'Industrielle Maßanfertigung nach DIN EN 1090' : 'Certified Schüco Fabrication to DIN EN 1090'}
                     </div>
-                  </div>
-                  <div style={{
-                    backgroundColor: 'var(--lampag-green)',
-                    color: '#ffffff',
-                    fontSize: '0.72rem',
-                    fontWeight: 800,
-                    padding: '4px 10px',
-                    borderRadius: 'var(--radius-sm)',
-                    letterSpacing: '0.04em',
-                    textTransform: 'uppercase'
-                  }}>
-                    {isGerman ? 'Präzision' : 'CNC Precision'}
                   </div>
                 </div>
               </div>
@@ -316,15 +305,6 @@ const ProductsPage = ({ setSelectedProduct }) => {
                       }}>
                         {cat.label}
                       </div>
-                      <div style={{ 
-                        fontSize: '0.72rem', 
-                        color: isActive ? 'rgba(255,255,255,0.75)' : '#64748b',
-                        marginTop: '2px',
-                        fontFamily: 'var(--font-mono)',
-                        fontWeight: 600
-                      }}>
-                        {cat.count} {isGerman ? (cat.count === 1 ? 'System' : 'Systeme') : (cat.count === 1 ? 'System' : 'Systems')}
-                      </div>
                     </div>
                   </button>
                 );
@@ -354,18 +334,6 @@ const ProductsPage = ({ setSelectedProduct }) => {
                         {heading.tagline}
                       </p>
                     </div>
-                    <span style={{
-                      fontSize: '0.78rem',
-                      fontFamily: 'var(--font-mono)',
-                      fontWeight: 700,
-                      color: 'var(--lampag-green-dark)',
-                      backgroundColor: 'rgba(57, 158, 82, 0.12)',
-                      padding: '4px 12px',
-                      borderRadius: 'var(--radius-pill)',
-                      border: '1px solid rgba(57, 158, 82, 0.3)'
-                    }}>
-                      {sectionItems.length} {isGerman ? (sectionItems.length === 1 ? 'System' : 'Systeme') : (sectionItems.length === 1 ? 'System' : 'Systems')}
-                    </span>
                   </div>
                   {heading.body && (
                     <p style={{ color: '#475569', fontSize: '0.90rem', lineHeight: 1.6, maxWidth: '980px', margin: '6px 0 0 0' }}>
@@ -374,16 +342,18 @@ const ProductsPage = ({ setSelectedProduct }) => {
                   )}
                 </div>
 
-                {/* Grid of Product Cards WITH CLIENT IMAGES */}
+                {/* Visual-First Grid of Product Cards (specs shown inside ProductModal on click) */}
                 <div className="grid-3" style={{ gap: '24px' }}>
                   {sectionItems.map((product) => {
                     const primaryImage = product.imageUrl;
-                    const specText = isGerman ? product.specDE : product.spec;
                     const taglineText = isGerman ? product.taglineDE : product.tagline;
 
                     return (
                       <div 
                         key={product.id}
+                        role="button"
+                        tabIndex={0}
+                        aria-label={`${isGerman && product.nameDE ? product.nameDE : product.name}: ${taglineText}`}
                         style={{ 
                           backgroundColor: '#ffffff',
                           border: '1px solid var(--border-dim)',
@@ -391,7 +361,7 @@ const ProductsPage = ({ setSelectedProduct }) => {
                           overflow: 'hidden',
                           display: 'flex', 
                           flexDirection: 'column', 
-                          justifyContent: 'space-between',
+                          justifyContent: 'flex-start',
                           cursor: 'pointer',
                           transition: 'transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease',
                           boxShadow: 'var(--shadow-wf)',
@@ -408,11 +378,17 @@ const ProductsPage = ({ setSelectedProduct }) => {
                           e.currentTarget.style.borderColor = 'var(--border-dim)';
                         }}
                         onClick={() => setSelectedProduct(product)}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            setSelectedProduct(product);
+                          }
+                        }}
                       >
                         {/* Real Product Image Container */}
                         <div style={{
                           position: 'relative',
-                          height: '190px',
+                          height: '215px',
                           overflow: 'hidden',
                           backgroundColor: '#0d1a12',
                           display: 'flex',
@@ -436,14 +412,14 @@ const ProductsPage = ({ setSelectedProduct }) => {
                             </div>
                           )}
 
-                          {/* Top Badges */}
+                          {/* Top Badge */}
                           <div style={{
                             position: 'absolute',
                             top: '10px',
                             left: '10px',
                             right: '10px',
                             display: 'flex',
-                            justifyContent: 'space-between',
+                            justifyContent: 'flex-start',
                             alignItems: 'center'
                           }}>
                             <div style={{
@@ -461,27 +437,14 @@ const ProductsPage = ({ setSelectedProduct }) => {
                             }}>
                               {product.isCustom ? (
                                 <>
-                                  <Layers size={13} color="var(--lampag-green)" /> {isGerman ? 'SONDERLÖSUNG' : 'CUSTOM SOLUTION'}
+                                  <Layers size={13} color="var(--lampag-green)" aria-hidden="true" /> {isGerman ? 'SONDERLÖSUNG' : 'CUSTOM SOLUTION'}
                                 </>
                               ) : (
                                 <>
-                                  <ShieldCheck size={13} color="var(--lampag-green)" /> SCHÜCO SPEC
+                                  <ShieldCheck size={13} color="var(--lampag-green)" aria-hidden="true" /> SCHÜCO SPEC
                                 </>
                               )}
                             </div>
-
-                            {product.images && product.images.length > 1 && (
-                              <div style={{
-                                backgroundColor: 'rgba(0,0,0,0.7)',
-                                color: '#ffffff',
-                                fontSize: '0.65rem',
-                                fontFamily: 'var(--font-mono)',
-                                padding: '2px 6px',
-                                borderRadius: 'var(--radius-sm)'
-                              }}>
-                                📷 {product.images.length}
-                              </div>
-                            )}
                           </div>
 
                           {/* Series Label overlay */}
@@ -501,97 +464,17 @@ const ProductsPage = ({ setSelectedProduct }) => {
                           </div>
                         </div>
 
-                        {/* Card Content Details */}
-                        <div style={{ padding: '18px', display: 'flex', flexDirection: 'column', flex: 1, justifyContent: 'space-between' }}>
-                          <div>
-                            <h4 style={{ fontSize: '1.2rem', fontWeight: 800, color: 'var(--text-main)', marginBottom: '6px' }}>
+                        {/* Card Content: Title + Concise Tagline Only */}
+                        <div style={{ padding: '16px 18px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
+                            <h4 style={{ fontSize: '1.16rem', fontWeight: 800, color: 'var(--text-main)', margin: 0 }}>
                               {isGerman && product.nameDE ? product.nameDE : product.name}
                             </h4>
-                            <p style={{ fontSize: '0.82rem', color: 'var(--lampag-green-dark)', fontWeight: 700, marginBottom: '8px', lineHeight: 1.3 }}>
-                              {taglineText}
-                            </p>
-                            <p style={{ fontSize: '0.82rem', color: '#64748b', lineHeight: 1.48, minHeight: '44px' }}>
-                              {specText}
-                            </p>
-
-                            {/* Key Parameters Chips */}
-                            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginTop: '12px' }}>
-                              {product.isCustom ? (
-                                <span style={{
-                                  fontSize: '0.72rem',
-                                  fontFamily: 'var(--font-mono)',
-                                  backgroundColor: 'rgba(57, 158, 82, 0.12)',
-                                  color: 'var(--lampag-green-dark)',
-                                  fontWeight: 700,
-                                  padding: '3px 8px',
-                                  borderRadius: 'var(--radius-sm)',
-                                  border: '1px solid rgba(57, 158, 82, 0.3)'
-                                }}>
-                                  {isGerman ? '✨ Individuell nach Projektanfrage' : '✨ Custom Engineered Per Request'}
-                                </span>
-                              ) : (
-                                <>
-                                  {product.depth && (
-                                    <span style={{
-                                      fontSize: '0.7rem',
-                                      fontFamily: 'var(--font-mono)',
-                                      backgroundColor: '#f1f5f9',
-                                      color: '#334155',
-                                      padding: '2px 6px',
-                                      borderRadius: 'var(--radius-sm)',
-                                      border: '1px solid #e2e8f0'
-                                    }}>
-                                      Depth: {product.depth}
-                                    </span>
-                                  )}
-                                  {product.uValue && product.uValue !== 'Non-insulated' && (
-                                    <span style={{
-                                      fontSize: '0.7rem',
-                                      fontFamily: 'var(--font-mono)',
-                                      backgroundColor: 'var(--lampag-green-subtle)',
-                                      color: 'var(--lampag-green-dark)',
-                                      fontWeight: 700,
-                                      padding: '2px 6px',
-                                      borderRadius: 'var(--radius-sm)'
-                                    }}>
-                                      {product.uValue}
-                                    </span>
-                                  )}
-                                </>
-                              )}
-                            </div>
+                            <ArrowUpRight size={16} color="var(--lampag-green)" style={{ flexShrink: 0 }} aria-hidden="true" />
                           </div>
-
-                          {/* Action Bar */}
-                          <div style={{ 
-                            marginTop: '16px', 
-                            paddingTop: '12px',
-                            borderTop: '1px dashed var(--border-dim)',
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'space-between'
-                          }}>
-                            <span style={{
-                              fontSize: '0.84rem',
-                              fontWeight: 700,
-                              color: 'var(--lampag-green)',
-                              display: 'flex',
-                              alignItems: 'center',
-                              gap: '4px'
-                            }}>
-                              {product.isCustom 
-                                ? (isGerman ? 'Projektanfrage & Details' : 'Custom Details & Inquiry')
-                                : (isGerman ? 'Spezifikationen & CAD' : 'View Specifications & CAD')} <ArrowUpRight size={14} />
-                            </span>
-
-                            <span style={{
-                              fontSize: '0.72rem',
-                              fontFamily: 'var(--font-mono)',
-                              color: '#94a3b8'
-                            }}>
-                              {product.isCustom ? 'LAMPAG CUSTOM' : 'SCHÜCO'}
-                            </span>
-                          </div>
+                          <p style={{ fontSize: '0.84rem', color: 'var(--lampag-green-dark)', fontWeight: 700, margin: 0, lineHeight: 1.38 }}>
+                            {taglineText}
+                          </p>
                         </div>
                       </div>
                     );
