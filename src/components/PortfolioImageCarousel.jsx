@@ -4,12 +4,14 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 /**
  * Interactive image carousel used on Portfolio & Homepage reference cards.
  * Navigation controls stop event propagation so cycling photos does not trigger card selection.
+ * Temporarily inactive by default (`enableSlider = false`) pending client confirmation; set `enableSlider={true}` to reactivate.
  */
 const PortfolioImageCarousel = ({
   images = [],
   altBase = 'Architectural project',
   height = '150px',
-  borderRadius = 'var(--radius-sm)'
+  borderRadius = 'var(--radius-sm)',
+  enableSlider = false
 }) => {
   const validImages = Array.isArray(images) && images.length > 0 ? images : [];
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -18,7 +20,7 @@ const PortfolioImageCarousel = ({
     setCurrentIndex(0);
   }, [images]);
 
-  const safeIndex = validImages.length > 0 ? currentIndex % validImages.length : 0;
+  const safeIndex = enableSlider && validImages.length > 0 ? currentIndex % validImages.length : 0;
   const currentSrc = validImages[safeIndex] || '';
 
   const handlePrev = (e) => {
@@ -50,12 +52,13 @@ const PortfolioImageCarousel = ({
       {currentSrc && (
         <img
           src={currentSrc}
-          alt={`${altBase} (${safeIndex + 1} / ${validImages.length})`}
+          alt={enableSlider ? `${altBase} (${safeIndex + 1} / ${validImages.length})` : altBase}
           style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', transition: 'opacity 0.25s ease' }}
         />
       )}
 
-      {validImages.length > 1 && (
+      {/* Card slider controls kept intact for reactivation once confirmed with client */}
+      {enableSlider && validImages.length > 1 && (
         <>
           <button
             type="button"

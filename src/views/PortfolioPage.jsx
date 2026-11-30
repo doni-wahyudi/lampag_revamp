@@ -12,6 +12,8 @@ const PortfolioPage = ({ setSelectedProject }) => {
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 6;
   const gridTopRef = useRef(null);
+  // Portfolio project grid temporarily inactive pending client confirmation; set to true to reactivate
+  const SHOW_PORTFOLIO_GRID = false;
 
   const categories = [
     { id: 'all', label: t.portfolio.tabAll },
@@ -144,7 +146,8 @@ const PortfolioPage = ({ setSelectedProject }) => {
         </div>
       </section>
 
-      {/* PORTFOLIO GRID SHOWCASE - FULL SCREEN 2 */}
+      {/* PORTFOLIO GRID SHOWCASE - FULL SCREEN 2 (Temporarily inactive pending client confirmation) */}
+      {SHOW_PORTFOLIO_GRID && (
       <section className="screen-section" style={{ backgroundColor: '#ffffff' }} ref={gridTopRef}>
         <div className="container">
           {/* Section Heading for SEO Hierarchy */}
@@ -243,11 +246,13 @@ const PortfolioPage = ({ setSelectedProject }) => {
                 }}
                 onClick={() => setSelectedProject(proj)}
               >
+                {/* Card image slider temporarily inactive pending client confirmation; change enableSlider to true to reactivate */}
                 <PortfolioImageCarousel
                   images={proj.images && proj.images.length > 0 ? proj.images : [proj.image]}
                   altBase={isGerman ? (proj.titleDE || proj.title) : proj.title}
                   height="150px"
                   borderRadius="var(--radius-sm)"
+                  enableSlider={false}
                 />
 
                 <div style={{ marginTop: '14px', display: 'flex', flexDirection: 'column', flex: 1, justifyContent: 'space-between' }}>
@@ -391,6 +396,7 @@ const PortfolioPage = ({ setSelectedProject }) => {
           )}
         </div>
       </section>
+      )}
     </div>
   );
 };
