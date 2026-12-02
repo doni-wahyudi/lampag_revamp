@@ -1,5 +1,5 @@
 import React from 'react';
-import { Mail, MapPin, Globe } from 'lucide-react';
+import { Mail, MapPin, Globe, ExternalLink } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 import lampagLogoWhite from '../assets/brand/lampag_logo_white.webp';
 import schuecoPartnerWhite from '../assets/brand/schueco_partner_white.webp';
@@ -45,10 +45,90 @@ const Footer = ({ setActivePage }) => {
               />
             </div>
 
-            <p style={{ color: '#a0aec0', fontSize: '0.9rem', lineHeight: 1.6, marginBottom: '20px', maxWidth: '340px' }}>
+            <p style={{ color: '#a0aec0', fontSize: '0.9rem', lineHeight: 1.6, marginBottom: '16px', maxWidth: '340px' }}>
               {t.footer.aboutDesc}
             </p>
-            {/* TODO: Add Green Certificate badge + hyperlink here once received from client (Slide 5) */}
+
+            {/* Official Schüco Carbon Control Green Certificate Badge & PDF Link (Slide 5) */}
+            <a
+              href={`${import.meta.env.BASE_URL}certificates/schueco-carbon-control.pdf`}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={isGerman
+                ? 'Schüco Carbon Control Zertifikat für Low Carbon Aluminium als PDF öffnen'
+                : 'Open Schüco Carbon Control Low Carbon Aluminium Certificate PDF'}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '12px',
+                padding: '10px 14px',
+                marginBottom: '20px',
+                maxWidth: '340px',
+                backgroundColor: '#0a140e',
+                border: '1.5px solid #2d4a34',
+                borderRadius: 'var(--radius-sm)',
+                textDecoration: 'none',
+                transition: 'border-color 0.2s ease, transform 0.2s ease'
+              }}
+              onMouseEnter={e => {
+                e.currentTarget.style.borderColor = 'var(--lampag-green)';
+                e.currentTarget.style.transform = 'translateY(-1px)';
+              }}
+              onMouseLeave={e => {
+                e.currentTarget.style.borderColor = '#2d4a34';
+                e.currentTarget.style.transform = 'translateY(0)';
+              }}
+            >
+              <div style={{
+                backgroundColor: '#ffffff',
+                borderRadius: '3px',
+                padding: '5px 6px',
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                justifyContent: 'center',
+                flexShrink: 0,
+                width: '74px',
+                lineHeight: 1.1
+              }}>
+                <span style={{ fontSize: '0.62rem', fontWeight: 900, color: '#0f172a', letterSpacing: '0.07em' }}>
+                  SCHÜCO
+                </span>
+                <span style={{ width: '100%', height: '3px', backgroundColor: 'var(--lampag-green)', margin: '3px 0 4px 0' }} />
+                <span style={{ fontSize: '0.52rem', fontWeight: 800, color: '#1e293b', textAlign: 'center' }}>
+                  Low Carbon
+                </span>
+                <span style={{ fontSize: '0.48rem', fontWeight: 600, color: '#334155', textAlign: 'center', marginBottom: '4px' }}>
+                  Aluminium
+                </span>
+                <div style={{
+                  width: '100%',
+                  backgroundColor: '#7c8a96',
+                  color: '#ffffff',
+                  padding: '3px 2px',
+                  textAlign: 'center',
+                  borderRadius: '1px'
+                }}>
+                  <div style={{ fontSize: '0.36rem', fontWeight: 700, letterSpacing: '0.06em', opacity: 0.9 }}>SCHÜCO</div>
+                  <div style={{ fontSize: '0.4rem', fontWeight: 800, letterSpacing: '0.02em' }}>CARBON CONTROL</div>
+                </div>
+              </div>
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <div style={{
+                  fontSize: '0.72rem',
+                  fontFamily: 'var(--font-mono)',
+                  fontWeight: 700,
+                  color: 'var(--lampag-green)',
+                  letterSpacing: '0.04em'
+                }}>
+                  CARBON CONTROL
+                </div>
+                <div style={{ fontSize: '0.76rem', color: '#e2e8f0', lineHeight: 1.35, fontWeight: 600 }}>
+                  {isGerman ? '46% CO₂e eingespart · Zertifikat (PDF)' : '46% CO₂e Saved · Certificate (PDF)'}
+                </div>
+              </div>
+              <ExternalLink size={14} color="var(--lampag-green)" style={{ flexShrink: 0 }} aria-hidden="true" />
+            </a>
 
             {/* Social Media Links */}
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '24px' }}>

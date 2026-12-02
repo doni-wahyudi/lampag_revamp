@@ -162,7 +162,6 @@ const ProductsPage = ({ setSelectedProduct }) => {
             </div>
 
             <div>
-              {/* TODO: Replace with Lampag factory & CNC machinery photo once supplied by client (Slide 19) */}
               <div style={{
                 position: 'relative',
                 borderRadius: 'var(--radius-md)',
@@ -173,8 +172,8 @@ const ProductsPage = ({ setSelectedProduct }) => {
                 <img 
                   src={productsHeroImg} 
                   alt={isGerman 
-                    ? "Modernes CNC-Bearbeitungs- und Fertigungszentrum für Aluminiumprofile" 
-                    : "State-of-the-art CNC machining and assembly center for architectural aluminium profiles"} 
+                    ? "LAMPAG Fachkraft am automatisierten Schüco AF 500 CNC-Bearbeitungszentrum in Dortmund" 
+                    : "LAMPAG specialist operating the automated Schüco AF 500 CNC machining center in Dortmund"} 
                   style={{ width: '100%', height: '340px', objectFit: 'cover', display: 'block' }}
                 />
                 <div style={{
@@ -190,10 +189,10 @@ const ProductsPage = ({ setSelectedProduct }) => {
                 }}>
                   <div>
                     <div style={{ color: '#ffffff', fontSize: '0.92rem', fontWeight: 800 }}>
-                      {isGerman ? 'CNC-Profilbearbeitung & Schüco-Fertigung' : 'Automated CNC Milling & Profile Assembly'}
+                      {isGerman ? 'Schüco AF 500 CNC-Bearbeitungszentrum' : 'Schüco AF 500 Automated CNC Machining Center'}
                     </div>
                     <div style={{ color: '#94a3b8', fontSize: '0.74rem', fontFamily: 'var(--font-mono)' }}>
-                      {isGerman ? 'Industrielle Maßanfertigung nach DIN EN 1090' : 'Certified Schüco Fabrication to DIN EN 1090'}
+                      {isGerman ? 'LAMPAG Werk Dortmund // Fertigung nach DIN EN 1090' : 'LAMPAG Dortmund Factory // Certified to DIN EN 1090'}
                     </div>
                   </div>
                 </div>

@@ -105,7 +105,6 @@ const PortfolioPage = ({ setSelectedProject }) => {
             </div>
 
             <div>
-              {/* TODO: Replace with Bentley project hero photo once supplied by client (Slide 25) */}
               <div style={{
                 position: 'relative',
                 borderRadius: 'var(--radius-md)',
@@ -116,8 +115,8 @@ const PortfolioPage = ({ setSelectedProject }) => {
                 <img 
                   src={portfolioHeroImg} 
                   alt={isGerman 
-                    ? "Ausgewählte Referenzprojekte mit hochwertigen Aluminiumfenstern und Fassadensystemen" 
-                    : "Architectural luxury residential and commercial showcase of completed projects"} 
+                    ? "Bentley Showroom mit maßgefertigter schwarzer Aluminium-Lamellenfassade von LAMPAG" 
+                    : "Bentley Showroom featuring bespoke black architectural aluminium louver façade by LAMPAG"} 
                   style={{ width: '100%', height: '340px', objectFit: 'cover', display: 'block' }}
                 />
                 <div style={{
@@ -133,7 +132,7 @@ const PortfolioPage = ({ setSelectedProject }) => {
                 }}>
                   <div>
                     <div style={{ color: '#ffffff', fontSize: '0.92rem', fontWeight: 800 }}>
-                      {isGerman ? 'Realisierte Fenster-, Tür- & Fassadenprojekte' : 'Architectural Window, Door & Façade References'}
+                      {isGerman ? 'Bentley Showroom // Maßgefertigte Fassadenarchitektur' : 'Bentley Showroom // Custom Architectural Façade'}
                     </div>
                     <div style={{ color: '#94a3b8', fontSize: '0.74rem', fontFamily: 'var(--font-mono)' }}>
                       {isGerman ? 'Präzisionsfertigung // Dortmund' : 'Precision Engineering // Dortmund, DE'}

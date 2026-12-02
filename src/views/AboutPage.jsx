@@ -1,5 +1,5 @@
 import React from 'react';
-import { ShieldCheck, CheckCircle2, Factory, Award, Building, Wrench, RefreshCw, Handshake } from 'lucide-react';
+import { ShieldCheck, CheckCircle2, Factory, Award, Building, Wrench, RefreshCw, Handshake, ExternalLink, Leaf } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 import schuecoPartnerBlack from '../assets/brand/schueco_partner_black.webp';
 import aboutHeroImg from '../assets/hero/about_hero.webp';
@@ -111,7 +111,6 @@ const AboutPage = () => {
             </div>
 
             <div>
-              {/* TODO: Replace with photo inside Lampag HQ once supplied by client (Slide 11) */}
               <div style={{
                 position: 'relative',
                 borderRadius: 'var(--radius-md)',
@@ -122,8 +121,8 @@ const AboutPage = () => {
                 <img 
                   src={aboutHeroImg} 
                   alt={isGerman 
-                    ? "Präzisionsgefertigtes Aluminium-Fassadenprofil und strukturelle Glasfassade" 
-                    : "Precision-engineered aluminium curtain wall profile joint and structural glass façade"}
+                    ? "Innenansicht der modernen LAMPAG Produktionshalle und CNC-Fertigung in Dortmund" 
+                    : "Interior view of the modern LAMPAG production hall and CNC manufacturing facility in Dortmund"}
                   style={{ width: '100%', height: '340px', objectFit: 'cover', display: 'block' }}
                 />
                 <div style={{
@@ -139,7 +138,7 @@ const AboutPage = () => {
                 }}>
                   <div>
                     <div style={{ color: '#ffffff', fontSize: '0.92rem', fontWeight: 800 }}>
-                      {isGerman ? 'Präzisions-Profilgeometrie & Glastechnik' : 'Precision Profile Geometry & Glazing'}
+                      {isGerman ? 'LAMPAG Produktionswerk Dortmund' : 'LAMPAG Production Facility Dortmund'}
                     </div>
                     <div style={{ color: '#94a3b8', fontSize: '0.74rem', fontFamily: 'var(--font-mono)' }}>
                       {isGerman ? 'Member of Alu Group // 50.000 m² Kapazität' : 'Member of Alu Group // 50,000 m² Capacity'}
@@ -181,7 +180,6 @@ const AboutPage = () => {
               </p>
             </div>
 
-            {/* TODO: Update stats / glance box once replacement text is received from client (Slide 12) */}
             <div style={{
               padding: '28px 32px',
               backgroundColor: '#f8fafc',
@@ -203,6 +201,16 @@ const AboutPage = () => {
               <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '14px' }}>
                 <li style={{ borderBottom: '1px dashed var(--border-dim)', paddingBottom: '12px' }}>
                   <div style={{ fontSize: '1.75rem', fontWeight: 900, color: 'var(--lampag-green)' }}>
+                    Made in Germany
+                  </div>
+                  <div style={{ fontSize: '0.86rem', color: '#64748b' }}>
+                    {isGerman
+                      ? 'Präzisionsgefertigte Aluminiumsysteme mit hochwertiger Qualitätsfertigung.'
+                      : 'Precision-engineered aluminium systems with quality manufacturing.'}
+                  </div>
+                </li>
+                <li style={{ borderBottom: '1px dashed var(--border-dim)', paddingBottom: '12px' }}>
+                  <div style={{ fontSize: '1.75rem', fontWeight: 900, color: 'var(--lampag-green)' }}>
                     {isGerman ? '50.000 m²' : '50,000 m²'}
                   </div>
                   <div style={{ fontSize: '0.86rem', color: '#64748b' }}>
@@ -217,8 +225,8 @@ const AboutPage = () => {
                   </div>
                   <div style={{ fontSize: '0.86rem', color: '#64748b' }}>
                     {isGerman
-                      ? 'Regionale Ingenieur- und Teamerfahrung im Aluminiumbau.'
-                      : 'Regional team engineering expertise in aluminium construction.'}
+                      ? 'Regionale Teamerfahrung im Aluminiumbau.'
+                      : 'Regional team expertise in aluminium construction.'}
                   </div>
                 </li>
               </ul>
@@ -362,13 +370,13 @@ const AboutPage = () => {
         <div className="container">
           <div style={{ textAlign: 'center', marginBottom: '28px' }}>
             <span style={{ fontSize: '0.78rem', fontFamily: 'var(--font-mono)', fontWeight: 700, color: 'var(--lampag-green)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
-              ENVIRONMENTAL RESPONSIBILITY
+              {isGerman ? 'ÖKOLOGISCHE VERANTWORTUNG' : 'ENVIRONMENTAL RESPONSIBILITY'}
             </span>
             <h2 style={{ fontSize: '2rem', fontWeight: 800, color: 'var(--lampag-green-dark)', marginTop: '4px' }}>
               {t.about.sustainabilityTitle}
             </h2>
           </div>
-          <div className="grid-2" style={{ gap: '28px' }}>
+          <div className="grid-2" style={{ gap: '28px', marginBottom: '24px' }}>
             <div style={{ padding: '28px', backgroundColor: '#ffffff', border: '1px solid #c6e6cd', borderRadius: 'var(--radius-md)', boxShadow: 'var(--shadow-wf)' }}>
               <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--lampag-green-dark)', marginBottom: '10px' }}>
                 {t.about.sustainabilitySub1 || 'Sustainability'}
@@ -386,6 +394,70 @@ const AboutPage = () => {
                 {t.about.sustainabilityP2}
               </p>
             </div>
+          </div>
+
+          {/* Official Schüco Carbon Control Certificate Highlight */}
+          <div style={{
+            backgroundColor: '#0d1a12',
+            border: '1.5px solid var(--lampag-green)',
+            borderRadius: 'var(--radius-md)',
+            padding: '24px 28px',
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: '20px',
+            boxShadow: '0 12px 28px rgba(13, 26, 18, 0.16)'
+          }}>
+            <div style={{ display: 'flex', alignItems: 'flex-start', gap: '16px', flex: '1 1 420px' }}>
+              <div style={{
+                width: '44px',
+                height: '44px',
+                borderRadius: 'var(--radius-sm)',
+                backgroundColor: 'rgba(104, 184, 36, 0.18)',
+                border: '1px solid var(--lampag-green)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                flexShrink: 0,
+                marginTop: '2px'
+              }}>
+                <Leaf size={22} color="var(--lampag-green)" aria-hidden="true" />
+              </div>
+              <div>
+                <div style={{
+                  fontSize: '0.74rem',
+                  fontFamily: 'var(--font-mono)',
+                  fontWeight: 700,
+                  color: 'var(--lampag-green)',
+                  letterSpacing: '0.08em',
+                  textTransform: 'uppercase',
+                  marginBottom: '4px'
+                }}>
+                  {isGerman ? 'SCHÜCO CARBON CONTROL · AUSZEICHNUNG' : 'SCHÜCO CARBON CONTROL · CERTIFIED AWARD'}
+                </div>
+                <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#ffffff', marginBottom: '6px' }}>
+                  {isGerman
+                    ? '46% CO₂e-Einsparung durch Schüco Low Carbon Aluminium'
+                    : '46% CO₂e Reduction with Schüco Low Carbon Aluminium'}
+                </h3>
+                <p style={{ fontSize: '0.88rem', color: '#cbd5e1', lineHeight: 1.55, margin: 0 }}>
+                  {isGerman
+                    ? 'Seit dem 01.06.2025 verarbeitet Alugroup GmbH ausschließlich Schüco Low Carbon Aluminium-Profile und spart damit rund 3,27 Tonnen CO₂e pro Tonne Aluminium-Profil ein (gemäß EPD Oktober 2023).'
+                    : 'Since June 1, 2025, Alugroup GmbH exclusively processes Schüco Low Carbon Aluminium profiles, saving approximately 3.27 tonnes of CO₂e per tonne of aluminium profile (per EPD October 2023).'}
+                </p>
+              </div>
+            </div>
+            <a
+              href={`${import.meta.env.BASE_URL}certificates/schueco-carbon-control.pdf`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-pill-green"
+              style={{ textDecoration: 'none', fontSize: '0.88rem', padding: '10px 20px' }}
+            >
+              <span>{isGerman ? 'Zertifikat ansehen (PDF)' : 'View Certificate (PDF)'}</span>
+              <ExternalLink size={15} aria-hidden="true" />
+            </a>
           </div>
         </div>
       </section>

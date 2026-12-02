@@ -83,7 +83,6 @@ const ContactPage = () => {
             </div>
 
             <div>
-              {/* TODO: Replace with photo of Lampag HQ in Dortmund once supplied by client (Slide 28) */}
               <div style={{
                 position: 'relative',
                 borderRadius: 'var(--radius-md)',
@@ -94,8 +93,8 @@ const ContactPage = () => {
                 <img 
                   src={contactHeroImg} 
                   alt={isGerman 
-                    ? "LAMPAG Hauptsitz & Werk in Dortmund" 
-                    : "LAMPAG Headquarters & Factory building in Dortmund"} 
+                    ? "LAMPAG Member of Alu Group Fassadenschriftzug am Hauptsitz in Dortmund" 
+                    : "LAMPAG Member of Alu Group architectural signage on Headquarters façade in Dortmund"} 
                   style={{ width: '100%', height: '340px', objectFit: 'cover', display: 'block' }}
                 />
                 <div style={{

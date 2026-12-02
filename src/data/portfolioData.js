@@ -3,7 +3,7 @@ import privatresidenzImg from '../assets/portfolio/privatresidenz.webp';
 import santaPonsaImg from '../assets/portfolio/santa_ponsa.webp';
 import bismarckhausImg from '../assets/portfolio/bismarckhaus.webp';
 import spreeStudiosImg from '../assets/portfolio/spree_studios.webp';
-import portfolioHeroImg from '../assets/hero/portfolio_hero.webp';
+import sectorHospitalityImg from '../assets/client/sector_hospitality.webp';
 import acmBuilding3Img from '../assets/Products/Aluminum Composite Panels/acm_building_render_3.webp';
 
 const uniqueImgs = (arr) => Array.from(new Set(arr.filter(Boolean)));
@@ -21,7 +21,7 @@ const dortmundImgs = uniqueImgs([
 ]);
 
 const alpineImgs = uniqueImgs([
-  portfolioHeroImg,
+  sectorHospitalityImg,
   ...getFolderImages('AF UDC 80').slice(0, 1),
   ...getFolderImages('ASE 67 PD').slice(0, 1)
 ]);

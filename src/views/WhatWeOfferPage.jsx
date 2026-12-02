@@ -19,16 +19,17 @@ import {
 import { useLanguage } from '../i18n/LanguageContext';
 import { getFolderImages } from '../data/productsData';
 import servicesHeroImg from '../assets/hero/services_hero.webp';
-import homeHeroImg from '../assets/hero/home_hero.webp';
-import aboutHeroImg from '../assets/hero/about_hero.webp';
-import portfolioHeroImg from '../assets/hero/portfolio_hero.webp';
 import productsHeroImg from '../assets/hero/products_hero.webp';
-import contactHeroImg from '../assets/hero/contact_hero.webp';
+import servicesConsultation3dImg from '../assets/client/services_consultation_3d.webp';
+import sectorCommercialImg from '../assets/client/sector_commercial_office.webp';
+import sectorHospitalityImg from '../assets/client/sector_hospitality.webp';
+import serviceMaintenanceDetailImg from '../assets/client/service_maintenance_detail.webp';
+import factoryCncLineImg from '../assets/client/factory_cnc_profile_line.webp';
+import factoryFrameAssemblyImg from '../assets/client/factory_frame_assembly.webp';
 import privatresidenzImg from '../assets/portfolio/privatresidenz.webp';
 import customUnitizedSampleImg from '../assets/Products/Custom Unitized System/custom_unitized_sample.webp';
 import kreishausImg from '../assets/Products/Aluminum Sheet Metal/metal_panel_cladding_3.webp';
 import acmBuilding2Img from '../assets/Products/Aluminum Composite Panels/acm_building_render_2.webp';
-import acmBuilding3Img from '../assets/Products/Aluminum Composite Panels/acm_building_render_3.webp';
 // High-Rise Picture Option 1 (active): '../assets/Products/Active Louver/the_bold_and_italic_louver.webp'
 // High-Rise Picture Option 2 (available in assets): '../assets/Products/Aluminum Sheet Metal/alugp_sheet_metal_fabrication.webp'
 import highRiseOption1Img from '../assets/Products/Active Louver/the_bold_and_italic_louver.webp';
@@ -37,7 +38,7 @@ const WhatWeOfferPage = ({ setActivePage }) => {
   const { langCode, t } = useLanguage();
   const isGerman = langCode === 'DE';
 
-  const fws60Img = getFolderImages('FWS 60')[0] || aboutHeroImg;
+  const fws60Img = getFolderImages('FWS 60')[0] || serviceMaintenanceDetailImg;
   const aws90Img = getFolderImages('AWS 90 SI')[0] || customUnitizedSampleImg;
   const udc80Img = getFolderImages('AF UDC 80')[0] || customUnitizedSampleImg;
 
@@ -46,7 +47,7 @@ const WhatWeOfferPage = ({ setActivePage }) => {
       icon: <Ruler size={20} color="var(--lampag-green)" />,
       title: t.services.s1,
       desc: t.services.s1Desc,
-      image: servicesHeroImg
+      image: servicesConsultation3dImg
     },
     {
       icon: <Layers size={20} color="var(--lampag-green)" />,
@@ -70,13 +71,13 @@ const WhatWeOfferPage = ({ setActivePage }) => {
       icon: <Truck size={20} color="var(--lampag-green)" />,
       title: t.services.s5,
       desc: t.services.s5Desc,
-      image: acmBuilding3Img
+      image: factoryFrameAssemblyImg
     },
     {
       icon: <Wrench size={20} color="var(--lampag-green)" />,
       title: t.services.s6,
       desc: t.services.s6Desc,
-      image: aboutHeroImg
+      image: serviceMaintenanceDetailImg
     }
   ];
 
@@ -85,7 +86,7 @@ const WhatWeOfferPage = ({ setActivePage }) => {
       icon: <Building size={18} />,
       title: t.services.ind1,
       desc: t.services.ind1Desc,
-      image: homeHeroImg
+      image: sectorCommercialImg
     },
     {
       icon: <Home size={18} />,
@@ -97,7 +98,7 @@ const WhatWeOfferPage = ({ setActivePage }) => {
       icon: <Store size={18} />,
       title: t.services.ind3,
       desc: t.services.ind3Desc,
-      image: portfolioHeroImg
+      image: sectorHospitalityImg
     },
     {
       icon: <Landmark size={18} />,
@@ -126,14 +127,14 @@ const WhatWeOfferPage = ({ setActivePage }) => {
       title: t.services.step1, 
       desc: t.services.step1Desc,
       icon: <MessageSquare size={18} color="var(--lampag-green)" />,
-      image: contactHeroImg
+      image: servicesHeroImg
     },
     { 
       step: '02', 
       title: t.services.step2, 
       desc: t.services.step2Desc,
       icon: <Compass size={18} color="var(--lampag-green)" />,
-      image: servicesHeroImg
+      image: servicesConsultation3dImg
     },
     { 
       step: '03', 
@@ -147,7 +148,7 @@ const WhatWeOfferPage = ({ setActivePage }) => {
       title: t.services.step4, 
       desc: t.services.step4Desc,
       icon: <ClipboardCheck size={18} color="var(--lampag-green)" />,
-      image: customUnitizedSampleImg
+      image: factoryCncLineImg
     },
     { 
       step: '05', 
@@ -225,7 +226,6 @@ const WhatWeOfferPage = ({ setActivePage }) => {
             </div>
 
             <div>
-              {/* TODO: Replace with photo inside Lampag HQ with people meeting once supplied by client (Slide 14) */}
               <div style={{
                 position: 'relative',
                 borderRadius: 'var(--radius-md)',
@@ -236,8 +236,8 @@ const WhatWeOfferPage = ({ setActivePage }) => {
                 <img 
                   src={servicesHeroImg} 
                   alt={isGerman 
-                    ? "CAD- und BIM-Planungsstudio für Schüco Aluminium-Vorhangfassaden und Fenstersysteme" 
-                    : "Precision-engineered aluminium curtain wall and façade CAD BIM structural modeling studio"} 
+                    ? "LAMPAG Ingenieurteam in Dortmund bei der CAD/BIM-Fassadenplanung" 
+                    : "LAMPAG engineering team in Dortmund working on CAD and BIM façade elevations"} 
                   style={{ width: '100%', height: '340px', objectFit: 'cover', display: 'block' }}
                 />
                 <div style={{

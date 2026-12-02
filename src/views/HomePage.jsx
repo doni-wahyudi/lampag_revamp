@@ -5,9 +5,8 @@ import { productsCatalog } from '../data/productsData';
 import { portfolioProjects } from '../data/portfolioData';
 import PortfolioImageCarousel from '../components/PortfolioImageCarousel';
 import homeHeroImg from '../assets/hero/home_hero.webp';
-import aboutHeroImg from '../assets/hero/about_hero.webp';
-import contactHeroImg from '../assets/hero/contact_hero.webp';
-import portfolioHeroImg from '../assets/hero/portfolio_hero.webp';
+import homeAboutProjectImg from '../assets/client/home_about_project.webp';
+import factoryHallImg from '../assets/client/factory_hall_overview.webp';
 
 const HomePage = ({ setActivePage, setSelectedProduct, setSelectedProject }) => {
   const { langCode, t } = useLanguage();
@@ -129,7 +128,6 @@ const HomePage = ({ setActivePage, setSelectedProduct, setSelectedProject }) => 
             </div>
 
             <div>
-              {/* TODO: Replace with Lampag Dortmund Factory photo once supplied by client (Slide 7) */}
               <div style={{
                 position: 'relative',
                 borderRadius: 'var(--radius-md)',
@@ -140,8 +138,8 @@ const HomePage = ({ setActivePage, setSelectedProduct, setSelectedProject }) => 
                 <img 
                   src={homeHeroImg} 
                   alt={isGerman 
-                    ? "Präzisions-Vorhangfassade mit Schüco Aluminium-Systemen für moderne Gewerbegebäude" 
-                    : "Precision-engineered aluminium curtain wall system with Schüco profiles for modern commercial buildings"}
+                    ? "LAMPAG Werk und Hauptsitz in Dortmund mit Verladerampen und moderner Fassade" 
+                    : "LAMPAG Headquarters and Factory exterior in Dortmund, Germany"}
                   style={{ width: '100%', height: '340px', objectFit: 'cover', display: 'block' }}
                 />
                 <div style={{
@@ -157,7 +155,7 @@ const HomePage = ({ setActivePage, setSelectedProduct, setSelectedProject }) => 
                 }}>
                   <div>
                     <div style={{ color: '#ffffff', fontSize: '0.92rem', fontWeight: 800 }}>
-                      {isGerman ? 'Schüco Fassadenbau & Fensterwerke' : 'Schüco Façade & Window Engineering'}
+                      {isGerman ? 'LAMPAG Hauptsitz & Werk Dortmund' : 'LAMPAG HQ & Factory Dortmund'}
                     </div>
                     <div style={{ color: '#94a3b8', fontSize: '0.74rem', fontFamily: 'var(--font-mono)' }}>
                       {isGerman ? 'Deutsche Ingenieurskunst // Dortmund' : 'German Engineering // Dortmund, DE'}
@@ -186,7 +184,6 @@ const HomePage = ({ setActivePage, setSelectedProduct, setSelectedProject }) => 
             {t.home.aboutTag}
           </span>
 
-          {/* TODO: Replace with Lampag project photo once supplied by client (Slide 8) */}
           <div style={{
             margin: '0 auto 24px auto',
             maxWidth: '680px',
@@ -197,10 +194,10 @@ const HomePage = ({ setActivePage, setSelectedProduct, setSelectedProject }) => 
             position: 'relative'
           }}>
             <img 
-              src={aboutHeroImg}
+              src={homeAboutProjectImg}
               alt={isGerman 
-                ? "LAMPAG deutsche Ingenieurskunst und hochpräzise Aluminium-Fassadensysteme" 
-                : "LAMPAG German engineering and precision aluminium architectural façade systems"}
+                ? "Beleuchtete maßgefertigte Aluminium-Lamellenfassade von LAMPAG bei Nacht" 
+                : "Illuminated custom architectural aluminium louver façade engineered by LAMPAG at night"}
               style={{ width: '100%', height: '240px', objectFit: 'cover', display: 'block' }}
             />
             <div style={{
@@ -215,7 +212,7 @@ const HomePage = ({ setActivePage, setSelectedProduct, setSelectedProject }) => 
               alignItems: 'center'
             }}>
               <span style={{ color: '#ffffff', fontSize: '0.85rem', fontWeight: 700 }}>
-                {isGerman ? 'Präzisionsfertigung & Fassadenbau' : 'Precision Engineering & Façade Construction'}
+                {isGerman ? 'Maßgefertigte Architekturfassade & Lamellensysteme' : 'Custom Architectural Louver & Façade Systems'}
               </span>
             </div>
           </div>
@@ -326,7 +323,7 @@ const HomePage = ({ setActivePage, setSelectedProduct, setSelectedProject }) => 
       {/* SECTION 3: LIFECYCLE STAGE SUPPORT - FULL SCREEN 4 */}
       <section className="screen-section" style={{
         position: 'relative',
-        backgroundImage: `url("${contactHeroImg}")`,
+        backgroundImage: `url("${factoryHallImg}")`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         borderBottom: '1px solid var(--border-dim)'
@@ -655,7 +652,7 @@ const HomePage = ({ setActivePage, setSelectedProduct, setSelectedProject }) => 
         backgroundColor: '#0a140e',
         color: '#ffffff',
         borderTop: '2px solid var(--lampag-green)',
-        backgroundImage: `linear-gradient(rgba(10, 20, 14, 0.88), rgba(10, 20, 14, 0.94)), url("${portfolioHeroImg}")`,
+        backgroundImage: `linear-gradient(rgba(10, 20, 14, 0.82), rgba(10, 20, 14, 0.92)), url("${homeAboutProjectImg}")`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         textAlign: 'center'
