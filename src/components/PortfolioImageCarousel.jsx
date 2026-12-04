@@ -4,14 +4,13 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 /**
  * Interactive image carousel used on Portfolio & Homepage reference cards.
  * Navigation controls stop event propagation so cycling photos does not trigger card selection.
- * Temporarily inactive by default (`enableSlider = false`) pending client confirmation; set `enableSlider={true}` to reactivate.
  */
 const PortfolioImageCarousel = ({
   images = [],
   altBase = 'Architectural project',
   height = '150px',
   borderRadius = 'var(--radius-sm)',
-  enableSlider = false
+  enableSlider = true
 }) => {
   const validImages = Array.isArray(images) && images.length > 0 ? images : [];
   const [currentIndex, setCurrentIndex] = useState(0);

@@ -12,8 +12,7 @@ const HomePage = ({ setActivePage, setSelectedProduct, setSelectedProject }) => 
   const { langCode, t } = useLanguage();
   const isGerman = langCode === 'DE';
   const [portfolioIndex, setPortfolioIndex] = useState(0);
-  // Portfolio section temporarily inactive pending client confirmation; set to true to reactivate
-  const SHOW_PORTFOLIO_SECTION = false;
+  const SHOW_PORTFOLIO_SECTION = true;
 
   const winProduct = productsCatalog.find(p => p.id === 'aws-75-si') || productsCatalog[0];
   const doorProduct = productsCatalog.find(p => p.id === 'ase-80-hi') || productsCatalog[7];
@@ -375,7 +374,7 @@ const HomePage = ({ setActivePage, setSelectedProduct, setSelectedProject }) => 
         </div>
       </section>
 
-      {/* SECTION 4: SELECTED ARCHITECTURAL REFERENCES - FULL SCREEN 5 (Temporarily inactive pending client confirmation) */}
+      {/* SECTION 4: SELECTED ARCHITECTURAL REFERENCES - FULL SCREEN 5 */}
       {SHOW_PORTFOLIO_SECTION && (
       <section className="screen-section" style={{ backgroundColor: '#ffffff', borderBottom: '1px solid var(--border-dim)' }}>
         <div className="container">
@@ -422,13 +421,12 @@ const HomePage = ({ setActivePage, setSelectedProduct, setSelectedProject }) => 
                   transition: 'all 0.3s ease'
                 }}
               >
-                {/* Card image slider temporarily inactive pending client confirmation; change enableSlider to true to reactivate */}
                 <PortfolioImageCarousel
                   images={proj.images && proj.images.length > 0 ? proj.images : [proj.image]}
                   altBase={`${isGerman ? (proj.titleDE || proj.title) : proj.title} - ${isGerman ? (proj.systemsDE || proj.systems) : proj.systems}`}
                   height="140px"
                   borderRadius="0"
-                  enableSlider={false}
+                  enableSlider={true}
                 />
                 <div style={{ padding: '14px', display: 'flex', flexDirection: 'column', flex: 1, justifyContent: 'space-between' }}>
                   <div>
